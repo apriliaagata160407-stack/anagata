@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anagata — WhatsApp 089665768200</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f7f1e8;--cream-2:#efe6d8;--ink:#241f1a;--ink-soft:#6b6058;
+    --terracotta:#b85c38;--terracotta-dark:#9d4a2b;--sage:#77855f;--sage-dark:#5d6b48;
+    --gold:#c9973f;--gold-light:#e6c887;--white:#fffdf9;--line:#e3d8c7;
+    --shadow-sm:0 2px 12px rgba(60,45,30,.07);
+    --shadow-md:0 14px 40px rgba(60,45,30,.12);
+    --shadow-lg:0 30px 70px rgba(60,45,30,.20);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+    background:var(--cream);color:var(--ink);
+    min-height:100vh;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;padding-top:78px;
+  }
+  .container{max-width:1180px;margin:0 auto;padding:0 26px;position:relative;z-index:1;}
+
+  header.site-header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(247,241,232,.92);
+    backdrop-filter:blur(20px) saturate(1.3);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{
+    max-width:1180px;margin:0 auto;padding:14px 26px;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:20px;flex-wrap:wrap;
+  }
+  .logo{display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--ink);flex-shrink:0;}
+  .logo-mark{
+    width:46px;height:46px;border-radius:14px;
+    background:linear-gradient(150deg,var(--terracotta),var(--gold));
+    display:grid;place-items:center;
+    font-family:'Fraunces',serif;font-weight:700;font-size:1.35rem;
+    color:#fff;transform:rotate(-5deg);
+  }
+  .logo-text{display:flex;flex-direction:column;line-height:1;}
+  .logo-text .name{font-family:'Fraunces',serif;font-size:1.55rem;font-weight:700;letter-spacing:-.03em;color:var(--ink);}
+  .logo-text .tag{font-size:.56rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-soft);margin-top:4px;}
+
+  nav.main-nav{display:flex;align-items:center;gap:3px;flex-wrap:wrap;}
+  nav.main-nav a{
+    color:var(--ink-soft);text-decoration:none;font-size:.84rem;font-weight:600;
+    padding:9px 15px;border-radius:10px;transition:all .22s;white-space:nowrap;
+  }
+  nav.main-nav a:hover{color:var(--terracotta);background:rgba(184,92,56,.08);}
+  nav.main-nav a.active{color:#fff;background:var(--terracotta);box-shadow:0 6px 18px rgba(184,92,56,.3);}
+
+  .header-actions{display:flex;align-items:center;gap:12px;}
+  .contact-pill{
+    display:flex;align-items:center;gap:9px;font-size:.8rem;font-weight:700;color:var(--ink);
+    background:var(--white);padding:10px 17px;border-radius:30px;border:1px solid var(--line);
+    white-space:nowrap;text-decoration:none;box-shadow:var(--shadow-sm);
+  }
+  .contact-pill.active-pill{border-color:var(--sage);box-shadow:0 0 0 3px rgba(119,133,95,.18);}
+  .contact-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--sage);}
+  .cart-link{
+    position:relative;text-decoration:none;
+    background:var(--ink);color:var(--cream);
+    font-family:inherit;font-weight:700;font-size:.82rem;
+    padding:11px 18px;border-radius:30px;
+    display:inline-flex;align-items:center;gap:8px;transition:.25s;
+  }
+  .cart-link:hover{background:var(--terracotta);}
+  .cart-count{
+    position:absolute;top:-6px;right:-6px;background:var(--gold);color:var(--ink);
+    font-size:.66rem;font-weight:800;min-width:21px;height:21px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;border:2px solid var(--cream);
+  }
+
+  .page-top-bar{padding:24px 0 10px;}
+  .breadcrumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.82rem;color:var(--ink-soft);font-weight:600;}
+  .breadcrumb a{color:var(--terracotta);text-decoration:none;font-weight:700;}
+  .breadcrumb a:hover{text-decoration:underline;}
+  .breadcrumb .sep{opacity:.45;}
+  .breadcrumb .current{color:var(--ink);font-weight:700;}
+
+  .section{padding:18px 0 58px;}
+  .section-label{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:.7rem;font-weight:800;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--terracotta);margin-bottom:10px;
+  }
+  .section-label::before{content:"";width:32px;height:1px;background:var(--terracotta);}
+  .section-title{
+    font-family:'Fraunces',serif;font-size:clamp(1.75rem,3.8vw,2.6rem);
+    font-weight:400;line-height:1.12;letter-spacing:-.03em;color:var(--ink);margin-bottom:12px;
+  }
+  .section-title em{font-style:italic;color:var(--terracotta);font-weight:300;}
+  .section-sub{font-size:.96rem;color:var(--ink-soft);max-width:600px;margin-bottom:32px;}
+
+  .wa-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:start;}
+  .wa-card, .wa-composer{
+    background:var(--white);border:1px solid var(--line);border-radius:24px;
+    padding:30px;box-shadow:var(--shadow-sm);
+  }
+  .wa-number-box{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    background:var(--cream);border:1px solid var(--line);border-radius:16px;
+    padding:16px 20px;margin:18px 0;
+  }
+  .wa-number-val{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:700;color:var(--ink);}
+  .copy-btn{
+    border:1px solid var(--line);background:var(--white);color:var(--ink);
+    font-family:inherit;font-size:.8rem;font-weight:700;padding:8px 14px;
+    border-radius:10px;cursor:pointer;transition:.2s;
+  }
+  .copy-btn:hover{border-color:var(--terracotta);color:var(--terracotta);}
+  .btn-wa{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    background:linear-gradient(135deg,#25D366,#1da851);color:#fff;
+    font-weight:800;font-size:.94rem;padding:14px 24px;border-radius:14px;
+    text-decoration:none;border:none;cursor:pointer;font-family:inherit;width:100%;
+  }
+  .quick-topics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+  .topic-chip{
+    border:1px solid var(--line);background:var(--cream);color:var(--ink);
+    font-family:inherit;font-size:.78rem;font-weight:700;padding:8px 12px;
+    border-radius:20px;cursor:pointer;transition:.2s;
+  }
+  .topic-chip:hover{background:var(--cream-2);border-color:var(--terracotta);color:var(--terracotta);}
+  .form-group{margin-bottom:16px;}
+  .form-group label{display:block;font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:6px;}
+  .form-group textarea{
+    width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
+    background:var(--cream);color:var(--ink);font-family:inherit;font-size:.9rem;
+    min-height:110px;resize:vertical;
+  }
+
+  footer.site-footer{
+    background:var(--ink);color:#cfc6bb;padding:52px 0 28px;
+    border-radius:32px 32px 0 0;margin-top:30px;
+  }
+  .footer-top{display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:36px;margin-bottom:32px;}
+  .footer-brand .logo{color:var(--cream);margin-bottom:14px;display:inline-flex;}
+  .footer-brand .logo-text .name{color:var(--cream);}
+  .footer-brand .logo-text .tag{color:#8a8078;}
+  .footer-brand p{font-size:.86rem;line-height:1.8;max-width:340px;color:#a89e94;}
+  .footer-col h5{font-family:'Fraunces',serif;font-size:1rem;color:var(--cream);margin-bottom:14px;}
+  .footer-col a{display:block;font-size:.86rem;color:#a89e94;text-decoration:none;margin-bottom:10px;}
+  .footer-col a:hover{color:var(--gold-light);}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.78rem;color:#8a8078;}
+
+  @media (max-width:900px){
+    .wa-grid{grid-template-columns:1fr;}
+    .footer-top{grid-template-columns:1fr;}
+  }
+  @media (max-width:600px){
+    body{padding-top:114px;}
+    .header-inner{padding:12px 16px;justify-content:center;}
+    nav.main-nav{order:3;width:100%;justify-content:center;}
+    .contact-pill{display:none;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- HEADER: 089665768200 & KERANJANG -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="home.html" class="logo">
+        <span class="logo-mark">A</span>
+        <span class="logo-text"><span class="name">Anagata</span><span class="tag">Sembako Pilihan</span></span>
+      </a>
+      <nav class="main-nav">
+        <a href="home.html">Home</a>
+        <a href="produk.html">Produk</a>
+        <a href="cara-order.html">Cara Order</a>
+        <a href="tentang.html">Tentang</a>
+        <a href="kontak.html">Kontak</a>
+      </nav>
+      <div class="header-actions">
+        <a class="contact-pill active-pill" href="whatsapp-089665768200.html"><span class="dot"></span><span>089665768200</span></a>
+        <a class="cart-link" href="keranjang.html">🛍️ Keranjang <span class="cart-count" id="cartCount">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-top-bar">
+      <div class="breadcrumb"><a href="home.html">Home</a><span class="sep">/</span><span class="current">089665768200</span></div>
+    </div>
+
+    <section class="section">
+      <div class="section-label">Saluran WhatsApp Resmi</div>
+      <h1 class="section-title">WhatsApp <em>089665768200</em></h1>
+      <p class="section-sub">Halaman khusus nomor WhatsApp Anagata untuk chat langsung, salin nomor, atau kirim pesan cepat.</p>
+
+      <div class="wa-grid">
+        <div class="wa-card">
+          <h2 style="font-family:'Fraunces',serif;font-size:1.35rem;">Kontak Langsung</h2>
+          <div class="wa-number-box">
+            <span class="wa-number-val" id="waDisplay">089665768200</span>
+            <button type="button" class="copy-btn" onclick="copyNumber()">📋 Salin Nomor</button>
+          </div>
+          <p style="font-size:.88rem;color:var(--ink-soft);margin-bottom:18px;">Gunakan tombol di bawah ini untuk membuka obrolan WhatsApp langsung dengan nomor <strong>089665768200</strong>.</p>
+          <a href="https://wa.me/6289665768200" target="_blank" rel="noopener" class="btn-wa">💬 Buka Chat WhatsApp (089665768200)</a>
+        </div>
+
+        <form class="wa-composer" onsubmit="sendCustomWA(event)">
+          <h2 style="font-family:'Fraunces',serif;font-size:1.35rem;margin-bottom:12px;">Kirim Pesan Cepat</h2>
+          <div class="quick-topics">
+            <button type="button" class="topic-chip" onclick="setTopic('Halo Anagata (089665768200), saya ingin cek stok sembako hari ini.')">Cek Stok</button>
+            <button type="button" class="topic-chip" onclick="setTopic('Halo Anagata (089665768200), mohon info ongkos kirim ke alamat saya.')">Info Ongkir</button>
+            <button type="button" class="topic-chip" onclick="setTopic('Halo Anagata (089665768200), saya ingin pesan kebutuhan dapur.')">Pesan Sembako</button>
+          </div>
+          <div class="form-group">
+            <label for="waMsg">Isi Pesan WhatsApp</label>
+            <textarea id="waMsg" required placeholder="Tulis pesan Anda untuk 089665768200..."></textarea>
+          </div>
+          <button type="submit" class="btn-wa">Kirim ke 089665768200 →</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="home.html" class="logo"><span class="logo-mark">A</span><span class="logo-text"><span class="name">Anagata</span><span class="tag">Sembako Pilihan</span></span></a>
+          <p>Halaman layanan WhatsApp 089665768200 untuk Anagata.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Menu Header</h5>
+          <a href="home.html">Home</a>
+          <a href="produk.html">Produk</a>
+          <a href="cara-order.html">Cara Order</a>
+          <a href="tentang.html">Tentang</a>
+          <a href="kontak.html">Kontak</a>
+        </div>
+        <div class="footer-col">
+          <h5>Aksi Header</h5>
+          <a href="whatsapp-089665768200.html">WhatsApp: 089665768200</a>
+          <a href="keranjang.html">Halaman Keranjang</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2024–2026 Anagata</span>
+        <span>Halaman: whatsapp-089665768200.html</span>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  const WA_NUMBER = "6289665768200";
+  const CART_KEY = "anagata_cart";
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch(e){ cart = []; }
+  document.getElementById("cartCount").textContent = cart.reduce((s,i)=>s+i.qty,0);
+
+  function copyNumber(){
+    navigator.clipboard?.writeText("089665768200");
+    const btn = event.target;
+    btn.textContent = "✓ Tersalin";
+    setTimeout(() => btn.textContent = "📋 Salin Nomor", 1600);
+  }
+  function setTopic(text){
+    document.getElementById("waMsg").value = text;
+  }
+  function sendCustomWA(e){
+    e.preventDefault();
+    const msg = document.getElementById("waMsg").value.trim();
+    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+  }
+</script>
+</body>
+</html>

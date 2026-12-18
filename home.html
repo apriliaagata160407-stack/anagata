@@ -666,63 +666,240 @@
     .reveal{opacity:1;transform:none;}
   }
 
-  /* MODAL KOMPLAIN SERVIS */
+  /* ============ MODAL KOMPLAIN / SERVIS ============ */
   .complaint-overlay{
-    position:fixed;inset:0;z-index:1100;background:rgba(36,31,26,.55);backdrop-filter:blur(4px);
-    display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto;
+    position:fixed;inset:0;z-index:1200;
+    background:rgba(36,31,26,.55);
+    backdrop-filter:blur(6px);
+    display:none;align-items:center;justify-content:center;
+    padding:18px;
   }
   .complaint-overlay.active{display:flex;animation:fadeIn .25s ease;}
   .complaint-modal{
-    background:var(--white);border-radius:24px;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;
-    padding:34px 32px;box-shadow:var(--shadow-lg);position:relative;border:1px solid var(--line);
+    background:var(--cream);width:100%;max-width:680px;
+    max-height:92vh;border-radius:24px;overflow:hidden;
+    display:flex;flex-direction:column;
+    box-shadow:var(--shadow-lg);
+    animation:slideUp .32s cubic-bezier(.2,.8,.3,1);
+    border:1px solid var(--line);
   }
-  .complaint-close{
-    position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:none;
-    background:var(--cream-2);color:var(--ink);font-size:1.1rem;cursor:pointer;transition:all .2s;
+  .complaint-header{
+    display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
+    padding:20px 24px 16px;background:var(--white);
+    border-bottom:1px solid var(--line);
   }
-  .complaint-close:hover{background:var(--terracotta);color:#fff;}
-  .complaint-modal h3{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:600;letter-spacing:-.02em;margin-bottom:6px;padding-right:40px;}
-  .complaint-modal .form-sub{font-size:.88rem;color:var(--ink-soft);margin-bottom:22px;}
-  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-  .form-group{margin-bottom:16px;display:flex;flex-direction:column;}
-  .form-group label{font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--ink);margin-bottom:7px;}
+  .complaint-header .ch-title{display:flex;align-items:flex-start;gap:12px;}
+  .complaint-header h2{
+    font-family:'Fraunces',serif;font-size:1.25rem;
+    font-weight:700;letter-spacing:-.02em;line-height:1.2;
+  }
+  .complaint-header .ch-sub{
+    font-size:.82rem;color:var(--ink-soft);margin-top:4px;line-height:1.45;
+  }
+  .complaint-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    margin-top:8px;padding:4px 11px;border-radius:999px;
+    font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--terracotta-dark);background:rgba(184,92,56,.1);
+    border:1px solid rgba(184,92,56,.25);
+  }
+  .complaint-header .ch-icon{
+    width:38px;height:38px;border-radius:11px;flex-shrink:0;
+    background:rgba(184,92,56,.12);
+    display:grid;place-items:center;font-size:1.05rem;
+  }
+  .complaint-body{padding:18px 24px 24px;overflow-y:auto;}
+  .cf-topic-label{
+    display:block;font-size:.8rem;font-weight:700;
+    color:var(--ink);margin-bottom:8px;
+  }
+  .cf-tabs{
+    display:grid;grid-template-columns:1fr 1fr;gap:6px;
+    background:var(--cream-2);padding:5px;border-radius:14px;
+    border:1px solid var(--line);margin-bottom:10px;
+  }
+  .cf-tab{
+    border:none;cursor:pointer;font-family:inherit;
+    padding:10px 14px;border-radius:10px;
+    background:transparent;color:var(--ink-soft);
+    font-size:.84rem;font-weight:700;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    transition:all .2s ease;
+  }
+  .cf-tab:hover{color:var(--ink);}
+  .cf-tab.active{
+    background:var(--white);color:var(--terracotta);
+    box-shadow:var(--shadow-sm);
+  }
+  .cf-diff-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;
+    margin-bottom:16px;
+  }
+  .cf-diff-card{
+    background:var(--white);border:1.5px solid var(--line);
+    border-radius:12px;padding:10px 12px;cursor:pointer;
+    transition:all .2s ease;text-align:left;
+  }
+  .cf-diff-card:hover{border-color:rgba(184,92,56,.45);}
+  .cf-diff-card.active{
+    border-color:var(--terracotta);
+    background:rgba(184,92,56,.05);
+    box-shadow:0 4px 14px rgba(184,92,56,.08);
+  }
+  .cf-diff-title{
+    font-size:.78rem;font-weight:800;color:var(--ink);
+    display:flex;align-items:center;justify-content:space-between;gap:6px;
+    margin-bottom:3px;
+  }
+  .cf-diff-card.active .cf-diff-title{color:var(--terracotta-dark);}
+  .cf-diff-tag{
+    font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;
+    padding:2px 6px;border-radius:999px;background:var(--cream-2);color:var(--ink-soft);
+  }
+  .cf-diff-card.active .cf-diff-tag{background:var(--terracotta);color:#fff;}
+  .cf-diff-desc{font-size:.74rem;color:var(--ink-soft);line-height:1.45;}
+  .cf-picker-box{
+    background:var(--white);border:1.5px solid var(--line);
+    border-radius:16px;padding:14px;margin-bottom:16px;
+  }
+  .cf-picker-head{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin-bottom:10px;flex-wrap:wrap;
+  }
+  .cf-picker-title{
+    display:flex;align-items:center;gap:7px;
+    font-size:.82rem;font-weight:800;color:var(--ink);
+  }
+  .cf-picker-clear{
+    border:none;background:none;cursor:pointer;font-family:inherit;
+    font-size:.76rem;font-weight:700;color:var(--terracotta);
+    padding:2px 4px;border-radius:6px;transition:background .15s;
+  }
+  .cf-picker-clear:hover{background:rgba(184,92,56,.1);text-decoration:underline;}
+  .cf-picker-clear:disabled{opacity:.45;cursor:default;text-decoration:none;background:none;}
+  .cf-cat-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+  .cf-cat-pill{
+    border:1px solid var(--line);background:var(--white);
+    color:var(--ink-soft);font-family:inherit;font-size:.73rem;font-weight:700;
+    padding:6px 11px;border-radius:9px;cursor:pointer;transition:all .18s;
+  }
+  .cf-cat-pill:hover{border-color:var(--ink-soft);color:var(--ink);}
+  .cf-cat-pill.active{background:var(--ink);border-color:var(--ink);color:#fff;}
+  .cf-prod-grid{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;
+    max-height:245px;overflow-y:auto;padding-right:4px;
+  }
+  .cf-prod-grid::-webkit-scrollbar{width:7px;}
+  .cf-prod-grid::-webkit-scrollbar-track{background:var(--cream);border-radius:10px;}
+  .cf-prod-grid::-webkit-scrollbar-thumb{background:#c2b5a3;border-radius:10px;}
+  .cf-prod-card{
+    display:flex;align-items:center;gap:10px;
+    padding:8px 10px;border-radius:12px;
+    border:1.5px solid var(--line);background:var(--white);
+    cursor:pointer;transition:all .18s;text-align:left;width:100%;
+    font-family:inherit;
+  }
+  .cf-prod-card:hover{border-color:rgba(184,92,56,.5);background:var(--cream);}
+  .cf-prod-card.selected{
+    border-color:var(--terracotta);
+    background:rgba(184,92,56,.06);
+  }
+  .cf-prod-thumb{
+    width:44px;height:44px;border-radius:9px;overflow:hidden;flex-shrink:0;
+    background:var(--cream-2);border:1px solid var(--line);
+    display:grid;place-items:center;font-size:1.25rem;
+  }
+  .cf-prod-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+  .cf-prod-meta{flex:1;min-width:0;}
+  .cf-prod-name{
+    font-size:.78rem;font-weight:700;color:var(--ink);line-height:1.25;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .cf-prod-price{font-size:.71rem;font-weight:600;color:var(--ink-soft);margin-top:2px;}
+  .cf-prod-check{
+    width:20px;height:20px;border-radius:6px;flex-shrink:0;
+    border:1.5px solid #c9bba7;background:#fff;
+    display:grid;place-items:center;color:#fff;font-size:.72rem;font-weight:900;
+    transition:all .18s;
+  }
+  .cf-prod-card.selected .cf-prod-check{background:var(--terracotta);border-color:var(--terracotta);}
+  .cf-selected-bar{
+    margin-top:11px;padding-top:10px;border-top:1px dashed var(--line);
+    display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:.76rem;
+  }
+  .cf-selected-label{font-weight:800;color:var(--sage-dark);margin-right:2px;}
+  .cf-selected-empty{color:var(--ink-soft);font-style:italic;}
+  .cf-sel-chip{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:3px 9px;border-radius:999px;
+    border:1px solid var(--terracotta);background:rgba(184,92,56,.07);
+    color:var(--terracotta-dark);font-size:.72rem;font-weight:700;
+    cursor:pointer;font-family:inherit;
+  }
+  .cf-sel-chip:hover{background:rgba(184,92,56,.15);}
+  .cf-optional-toggle{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 14px;border-radius:12px;border:1.5px dashed var(--line);
+    background:var(--white);margin-bottom:14px;cursor:pointer;
+    font-family:inherit;font-size:.8rem;font-weight:700;color:var(--ink);width:100%;
+  }
+  .cf-optional-toggle:hover{border-color:var(--terracotta);color:var(--terracotta);}
+  .cf-subcat-wrap{margin-bottom:16px;}
+  .cf-subcat-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px;}
+  .cf-subcat-pill{
+    border:1.5px solid var(--line);background:var(--white);
+    color:var(--ink-soft);font-family:inherit;font-size:.78rem;font-weight:700;
+    padding:8px 13px;border-radius:10px;cursor:pointer;transition:all .18s;
+  }
+  .cf-subcat-pill:hover{border-color:var(--ink-soft);color:var(--ink);}
+  .cf-subcat-pill.active{
+    border-color:var(--terracotta);color:var(--terracotta-dark);
+    background:rgba(184,92,56,.07);box-shadow:0 0 0 1px rgba(184,92,56,.2);
+  }
+  .cf-subcat-hint{
+    margin-top:8px;padding:9px 12px;border-radius:10px;
+    background:var(--white);border:1px solid var(--line);
+    font-size:.77rem;color:var(--ink-soft);line-height:1.5;
+  }
+  .cf-subcat-hint strong{color:var(--ink);}
+  .form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .form-group{margin-bottom:14px;}
+  .form-group label{
+    display:block;font-size:.8rem;font-weight:700;
+    color:var(--ink);margin-bottom:6px;letter-spacing:.02em;
+  }
   .form-group label .req{color:var(--terracotta);}
   .form-group input,.form-group select,.form-group textarea{
-    font-family:inherit;font-size:.92rem;color:var(--ink);background:var(--white);
-    border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;width:100%;
-    transition:border-color .2s, box-shadow .2s;
+    width:100%;padding:11px 14px;font-family:inherit;font-size:.88rem;
+    color:var(--ink);background:var(--white);border:1.5px solid var(--line);
+    border-radius:10px;outline:none;transition:border-color .2s, box-shadow .2s;
   }
-  .form-group textarea{resize:vertical;min-height:110px;line-height:1.6;}
   .form-group input:focus,.form-group select:focus,.form-group textarea:focus{
-    outline:none;border-color:var(--terracotta);box-shadow:0 0 0 4px rgba(184,92,56,.12);
+    border-color:var(--terracotta);box-shadow:0 0 0 3px rgba(184,92,56,.12);
   }
-  .form-group.invalid input,.form-group.invalid select,.form-group.invalid textarea{
-    border-color:#c0392b;box-shadow:0 0 0 4px rgba(192,57,43,.1);
+  .form-group textarea{resize:vertical;min-height:86px;}
+  .char-count{text-align:right;font-size:.72rem;color:var(--ink-soft);margin-top:4px;opacity:.7;}
+  .form-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;margin-bottom:0;}
+  .btn-cancel{
+    border:1.5px solid var(--line);background:transparent;color:var(--ink-soft);
+    font-family:inherit;font-weight:700;font-size:.85rem;padding:11px 20px;
+    border-radius:10px;cursor:pointer;transition:all .2s;
   }
-  .form-group .err{display:none;font-size:.76rem;color:#c0392b;margin-top:5px;font-weight:600;}
-  .form-group.invalid .err{display:block;}
-  .urgency-row{display:flex;gap:8px;flex-wrap:wrap;}
-  .urgency-row input{position:absolute;opacity:0;pointer-events:none;width:auto;}
-  .urgency-row label{
-    margin:0;cursor:pointer;text-transform:none;letter-spacing:0;font-size:.85rem;font-weight:700;
-    padding:10px 16px;border-radius:30px;border:1.5px solid var(--line);background:var(--white);
-    color:var(--ink-soft);transition:all .2s;
+  .btn-cancel:hover{background:var(--cream-2);border-color:var(--ink-soft);}
+  .btn-submit{
+    border:none;cursor:pointer;font-family:inherit;
+    background:linear-gradient(135deg,#25D366,#1da851);color:#fff;font-weight:800;font-size:.85rem;
+    padding:11px 22px;border-radius:10px;display:flex;align-items:center;gap:8px;
+    transition:all .25s;box-shadow:0 6px 16px rgba(37,211,102,.3);
   }
-  .urgency-row label:hover{border-color:var(--terracotta);}
-  .urgency-row input:checked + label{background:var(--terracotta);border-color:var(--terracotta);color:#fff;}
-  .urgency-row input:focus-visible + label{box-shadow:0 0 0 4px rgba(184,92,56,.2);}
-  .btn-komplain{
-    display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;
-    background:linear-gradient(135deg,var(--terracotta),var(--terracotta-dark));color:#fff;
-    font-family:inherit;font-weight:800;font-size:.95rem;padding:16px 28px;border:none;
-    border-radius:14px;cursor:pointer;transition:all .28s;margin-top:6px;
-    box-shadow:0 10px 26px rgba(184,92,56,.28);
-  }
-  .btn-komplain:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(184,92,56,.38);}
-  .form-note{font-size:.76rem;color:var(--ink-soft);margin-top:12px;text-align:center;line-height:1.5;}
+  .btn-submit:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(37,211,102,.4);}
+  .btn-submit:active{transform:scale(.97);}
   @media (max-width:560px){
-    .form-row{grid-template-columns:1fr;gap:0;}
-    .complaint-modal{padding:28px 20px;}
+    .complaint-modal{max-height:94vh;border-radius:20px;}
+    .complaint-header,.complaint-body{padding-left:16px;padding-right:16px;}
+    .cf-diff-grid,.cf-prod-grid,.form-row-2{grid-template-columns:1fr;}
+    .form-actions{flex-direction:column-reverse;}
+    .btn-cancel,.btn-submit{width:100%;justify-content:center;}
   }
 </style>
 </head>
@@ -1141,12 +1318,22 @@
           <div class="kontak-item" style="border-bottom:none; padding-top:22px;">
             <div class="kontak-icon" style="background:rgba(184,92,56,.12);">🛠️</div>
             <div>
-              <h4>Komplain / Servis</h4>
-              <p style="margin-bottom:10px;">Ada kendala dengan pesanan Anda?</p>
-              <button type="button" onclick="openComplaint()" 
-                style="border:none;cursor:pointer;font-family:inherit;background:var(--terracotta);color:#fff;font-weight:800;font-size:.85rem;padding:10px 20px;border-radius:10px;box-shadow:0 6px 16px rgba(184,92,56,.3);transition:all .2s;">
-                🛠️ Buka Formulir Komplain
-              </button>
+              <h4>Komplain Produk &amp; Servis</h4>
+              <p style="margin-bottom:8px;">Pilih jenis kendala agar langsung ditangani tim terkait:</p>
+              <div style="font-size:.8rem;color:var(--ink-soft);line-height:1.55;margin-bottom:12px;">
+                <div><strong>📦 Komplain Produk:</strong> Barang rusak, kemasan bocor, salah/kurang item, timbangan, atau retur.</div>
+                <div><strong>🛠️ Komplain Servis:</strong> Pelayanan admin, keterlambatan kurir/pengiriman, antrean, atau pembayaran.</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" onclick="openComplaint('produk')" 
+                  style="border:none;cursor:pointer;font-family:inherit;background:var(--terracotta);color:#fff;font-weight:800;font-size:.85rem;padding:10px 20px;border-radius:10px;box-shadow:0 6px 16px rgba(184,92,56,.3);transition:all .2s;">
+                  📦 Komplain Produk
+                </button>
+                <button type="button" onclick="openComplaint('servis')" 
+                  style="border:none;cursor:pointer;font-family:inherit;background:var(--ink);color:#fff;font-weight:800;font-size:.85rem;padding:10px 20px;border-radius:10px;box-shadow:0 6px 16px rgba(36,31,26,.2);transition:all .2s;">
+                  🛠️ Komplain Servis
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -1190,6 +1377,97 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"><span class="tick">✓</span><span id="toastMsg">Ditambahkan</span></div>
+
+  <!-- ============ MODAL FORMULIR KOMPLAIN / SERVIS ============ -->
+  <div class="complaint-overlay" id="complaintOverlay" role="dialog" aria-modal="true" aria-labelledby="complaintTitle">
+    <div class="complaint-modal">
+      <div class="complaint-header">
+        <div class="ch-title">
+          <span class="ch-icon">🛠️</span>
+          <div>
+            <h2 id="complaintTitle">Formulir Komplain &amp; Layanan Pelanggan</h2>
+            <div class="ch-sub">Setiap laporan tercatat &amp; langsung ditinjau tim Anagata.</div>
+            <span class="complaint-badge">Garansi Respon 1&times;24 Jam</span>
+          </div>
+        </div>
+        <button type="button" class="close-btn" onclick="closeComplaint()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="complaint-body">
+        <form id="complaintForm" onsubmit="submitComplaint(event)">
+          <span class="cf-topic-label">Pilih Jenis Komplain (Produk vs Servis)</span>
+          <div class="cf-tabs" role="tablist" aria-label="Jenis Komplain">
+            <button type="button" class="cf-tab active" data-cf-mode="produk" onclick="setComplaintMode('produk')">📦 Komplain Produk</button>
+            <button type="button" class="cf-tab" data-cf-mode="servis" onclick="setComplaintMode('servis')">🛠️ Komplain Servis</button>
+          </div>
+
+          <div class="cf-diff-grid">
+            <button type="button" class="cf-diff-card active" data-cf-mode="produk" onclick="setComplaintMode('produk')">
+              <div class="cf-diff-title"><span>📦 Komplain Produk</span><span class="cf-diff-tag">Barang</span></div>
+              <div class="cf-diff-desc">Barang rusak, kemasan bocor/sobek, kurang item, timbangan, atau tukar/retur.</div>
+            </button>
+            <button type="button" class="cf-diff-card" data-cf-mode="servis" onclick="setComplaintMode('servis')">
+              <div class="cf-diff-title"><span>🛠️ Komplain Servis</span><span class="cf-diff-tag">Layanan</span></div>
+              <div class="cf-diff-desc">Respon admin, ketepatan kurir/pengiriman, proses antrean, atau pembayaran.</div>
+            </button>
+          </div>
+
+          <button type="button" class="cf-optional-toggle" id="cfOptionalToggle" onclick="toggleOptionalPicker()" style="display:none;">
+            <span>📦 Lampirkan Produk Terkait Pesanan (Opsional)</span>
+            <span id="cfOptionalArrow">Tampilkan ▾</span>
+          </button>
+
+          <div class="cf-picker-box" id="cfPickerBox">
+            <div class="cf-picker-head">
+              <div class="cf-picker-title" id="cfPickerTitle">📦 1. Klik Produk yang Ingin Dikomplain (Bisa Pilih Lebih dari Satu)</div>
+              <button type="button" class="cf-picker-clear" id="cfClearProducts" onclick="clearSelectedProducts()" disabled>Hapus Pilihan (0)</button>
+            </div>
+            <div class="cf-cat-pills" id="cfCatPills"></div>
+            <div class="cf-prod-grid" id="cfProdGrid"></div>
+            <div class="cf-selected-bar" id="cfSelectedBar">
+              <span class="cf-selected-label">Produk dipilih (0):</span>
+              <span class="cf-selected-empty">Belum ada produk dipilih</span>
+            </div>
+          </div>
+
+          <div class="cf-subcat-wrap">
+            <label class="cf-topic-label" id="cfSubcatLabel">2. Pilih Bagian Keluhan Produk <span class="req" style="color:var(--terracotta);">*</span></label>
+            <div class="cf-subcat-pills" id="cfSubcatPills"></div>
+            <div class="cf-subcat-hint" id="cfSubcatHint"></div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="cfName">Nama Lengkap <span class="req">*</span></label>
+              <input type="text" id="cfName" name="name" required placeholder="Contoh: Budi Santoso">
+            </div>
+            <div class="form-group">
+              <label for="cfPhone">Nomor WhatsApp <span class="req">*</span></label>
+              <input type="tel" id="cfPhone" name="phone" required placeholder="Contoh: 081234567890">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cfOrderId">Kode Pesanan / Tanggal Belanja (opsional)</label>
+            <input type="text" id="cfOrderId" name="orderId" placeholder="Contoh: SG-12345 atau Belanja 18 Des">
+          </div>
+
+          <div class="form-group">
+            <label for="cfMessage">Detail Keluhan / Permintaan <span class="req">*</span></label>
+            <textarea id="cfMessage" name="message" rows="3" required placeholder="Jelaskan kronologi kendala, jumlah barang, atau harapan penyelesaian..." maxlength="500"></textarea>
+            <div class="char-count"><span id="cfCharCount">0</span>/500 karakter</div>
+          </div>
+
+          <div class="form-group form-actions">
+            <button type="button" class="btn-cancel" onclick="closeComplaint()">Batal</button>
+            <button type="submit" class="btn-submit">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              Kirim via WhatsApp
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <!-- FOOTER -->
   <footer class="site-footer">
@@ -1453,130 +1731,342 @@ Mohon konfirmasi ketersediaan & ongkir. Terima kasih 🙏`;
   updateCartUI();
 
   /* ===== KOMPLAIN SERVIS ===== */
-  const COMPLAINT_WA = "6289665768200";
-  const complaintOverlay = document.getElementById("complaintOverlay");
-  const complaintForm = document.getElementById("complaintForm");
+  const CF_CATEGORIES = [
+    { id: "all", label: "Semua Produk", icon: "🛒" },
+    { id: "beras", label: "Beras", icon: "🍚" },
+    { id: "tepung", label: "Tepung", icon: "🌾" },
+    { id: "minyak", label: "Minyak", icon: "🫗" },
+    { id: "gula", label: "Gula", icon: "🧂" },
+    { id: "garam", label: "Garam & Santan", icon: "🥥" },
+    { id: "mie", label: "Mie Instan", icon: "🍜" },
+    { id: "susu", label: "Susu", icon: "🥛" },
+    { id: "snack", label: "Snack", icon: "🍫" },
+    { id: "bumbu", label: "Bumbu", icon: "🧂" },
+    { id: "rumah", label: "Kebutuhan Rumah", icon: "🧴" }
+  ];
 
-  function openComplaint(){
-    complaintOverlay.classList.add("active");
-    complaintOverlay.setAttribute("aria-hidden","false");
-    document.body.style.overflow = "hidden";
-    setTimeout(() => document.getElementById("kNama").focus(), 50);
-  }
-  function closeComplaint(){
-    complaintOverlay.classList.remove("active");
-    complaintOverlay.setAttribute("aria-hidden","true");
-    document.body.style.overflow = "";
-  }
-  complaintOverlay.addEventListener("click", e => {
-    if (e.target === complaintOverlay) closeComplaint();
-  });
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && complaintOverlay.classList.contains("active")) closeComplaint();
-  });
+  const CF_SUBCATEGORIES = {
+    produk: [
+      { id: "Kualitas & Kemasan", desc: "Kemasan bocor/sobek, barang rusak, beras berkutu/bau, atau produk tidak layak konsumsi." },
+      { id: "Salah / Kurang Item", desc: "Jumlah barang kurang, varian tidak sesuai, atau tertukar saat pengemasan." },
+      { id: "Takaran & Kedaluwarsa", desc: "Berat/isi tidak sesuai takaran (kg/liter) atau produk mendekati/lewat tanggal kedaluwarsa." },
+      { id: "Retur / Tukar Barang", desc: "Permintaan tukar barang baru atau pengembalian dana untuk produk bermasalah." }
+    ],
+    servis: [
+      { id: "Admin & Pelayanan", desc: "Respon chat lambat, informasi stok/harga kurang jelas, atau kendala komunikasi dengan staf." },
+      { id: "Pengiriman & Kurir", desc: "Pengantaran terlambat, kurir kurang ramah, salah alamat, atau kendala saat serah terima." },
+      { id: "Proses & Antrean", desc: "Pesanan lama diproses, konfirmasi order tertunda, atau jadwal kirim tidak sesuai." },
+      { id: "Pembayaran & Nota", desc: "Kendala transfer/QRIS, selisih nominal total belanja, atau bukti pembayaran/nota." }
+    ]
+  };
 
-  function markInvalid(input, bad){
-    input.closest(".form-group").classList.toggle("invalid", bad);
-    return !bad;
+  let cfMode = "produk";
+  let cfActiveCat = "all";
+  let cfActiveSubcat = CF_SUBCATEGORIES.produk[0].id;
+  let cfShowOptionalPicker = false;
+  const cfSelectedProducts = new Map();
+
+  const CF_LOCAL_PHOTOS = {
+    "Beras Premium": "beras premium .JPG",
+    "Beras Medium": "beras medium.jpg",
+    "Beras Ramos": "beras ramos.JPG",
+    "Beras Pandan Wangi": "beras pandan wangi .JPG",
+    "Beras Merah": "beras merah.JPG",
+    "Beras Ketan Putih": "beras ketan putih .JPG",
+    "Beras Ketan Hitam": "beras ketan hitam .JPG",
+    "Tepung Terigu": "tepung terigu .JPG",
+    "Tepung Tapioka": "tepung tapioka.JPG",
+    "Tepung Beras": "tepung beras .JPG",
+    "Tepung Maizena": "tepung maizena .JPG",
+    "Tepung Panir": "tepung panir .JPG",
+    "Minyak Goreng Curah": "minyak curah .JPG",
+    "Minyak Goreng Kemasan 1L": "minyak satu liter.JPG",
+    "Minyak Goreng Kemasan 2L": "minyak 2 liter.JPG",
+    "Gula Pasir": "gula pasir .JPG",
+    "Gula Merah": "gula merah .JPG",
+    "Gula Aren": "gula aren.JPG",
+    "Garam Halus": "garam halus.JPG",
+    "Garam Kasar": "garam kasar .JPG",
+    "Santan Instan": "santan .JPG",
+    "Indomie Goreng": "indomie goreng .JPG",
+    "Indomie Aceh": "indomie aceh.JPG",
+    "Indomie Soto": "indomie soto.JPG",
+    "Indomie Ayam Bawang": "indomie ayam bawang.JPG",
+    "Indomie Nyemek Jogja": "indomie nyemek jogja .JPG",
+    "Indomie Seblak": "indomie seblak .JPG",
+    "Mie KSC": "mie ksc .JPG",
+    "Susu Cokelat": "susu cokelat.JPG",
+    "Susu Putih": "susu putih.JPG",
+    "Snack Happy Tos": "snack happy tos.JPG",
+    "Snack Beng Beng": "snack beng beng .JPG",
+    "Snack Chocolatos": "snack chocolatos .JPG",
+    "Snack Goodtime": "snack goodtime .JPG",
+    "Snack Kalpa": "snack kalpa.JPG",
+    "Snack Kit Kat": "snack kit kat.JPG",
+    "Snack Oreo": "snack oreo .JPG",
+    "Snack Sarigandum": "snack sarigandum .JPG",
+    "Snack Superstar": "snack superstar.JPG",
+    "Masako Penyedap": "masako penyedap.JPG",
+    "Royco Penyedap": "royco penyedap .JPG",
+    "Saus Tiram": "saus tiram .JPG",
+    "Molto Pewangi": "molto pewangi .JPG",
+    "Pasta Gigi": "pasta gigi .JPG",
+    "Pembalut": "pembalut .JPG",
+    "Sabun Rinso": "sabun rinso .JPG",
+    "Shampoo": "shampoo .JPG",
+    "Wipol Lantai": "wipol lantai .JPG"
+  };
+
+  function collectCatalogProducts(){
+    const list = [];
+    document.querySelectorAll(".category-group").forEach(group => {
+      const cat = group.dataset.category || "lainnya";
+      const iconEl = group.querySelector(".category-icon");
+      const fallbackIcon = iconEl ? iconEl.textContent.trim() : "📦";
+      group.querySelectorAll(".product-card").forEach(card => {
+        const btn = card.querySelector(".add-btn");
+        const img = card.querySelector(".product-image img");
+        if (!btn) return;
+        const name = btn.dataset.name || card.querySelector(".product-name")?.textContent.trim() || "Produk";
+        const price = parseInt(btn.dataset.price || "0", 10);
+        const unit = btn.dataset.unit || "";
+        const localFile = CF_LOCAL_PHOTOS[name];
+        const localSrc = localFile ? encodeURI("foto dan vidio/foto produk/" + localFile) : "";
+        const catalogSrc = img ? img.getAttribute("src") : "";
+        list.push({
+          id: name,
+          name,
+          price,
+          unit,
+          cat,
+          icon: fallbackIcon,
+          img: localSrc || catalogSrc,
+          fallbackImg: localSrc ? catalogSrc : ""
+        });
+      });
+    });
+    return list;
   }
-  complaintForm.querySelectorAll("input,select,textarea").forEach(el => {
-    el.addEventListener("input", () => el.closest(".form-group").classList.remove("invalid"));
-  });
-  complaintForm.addEventListener("submit", e => {
-    e.preventDefault();
-    const f = complaintForm;
-    const digits = f.hp.value.replace(/\D/g, "");
-    const ok = [
-      markInvalid(f.nama, f.nama.value.trim().length < 2),
-      markInvalid(f.hp, digits.length < 9 || digits.length > 14),
-      markInvalid(f.jenis, !f.jenis.value),
-      markInvalid(f.detail, f.detail.value.trim().length < 10)
-    ].every(Boolean);
-    if (!ok){
-      const first = f.querySelector(".invalid input, .invalid select, .invalid textarea");
-      if (first) first.focus();
+
+  const CF_PRODUCTS = collectCatalogProducts();
+
+  function renderComplaintCategories(){
+    const wrap = document.getElementById("cfCatPills");
+    if (!wrap) return;
+    wrap.innerHTML = CF_CATEGORIES.map(c =>
+      `<button type="button" class="cf-cat-pill${cfActiveCat === c.id ? " active" : ""}" onclick="setComplaintCat('${c.id}')">${c.id === "all" ? c.label : c.icon + " " + c.label}</button>`
+    ).join("");
+  }
+
+  function handlePickerImgError(imgEl, fallbackImg, icon){
+    if (fallbackImg && imgEl.dataset.triedFallback !== "1"){
+      imgEl.dataset.triedFallback = "1";
+      imgEl.src = fallbackImg;
       return;
     }
-    const urgensi = (f.querySelector('input[name="urgensi"]:checked') || {}).value || "Biasa";
-    const text = [
-      "*KOMPLAIN SERVIS - ANAGATA*",
-      "",
-      "Nama: " + f.nama.value.trim(),
-      "No. WhatsApp: " + f.hp.value.trim(),
-      "Jenis komplain: " + f.jenis.value,
-      "No./Tgl pesanan: " + (f.pesanan.value.trim() || "-"),
-      "Urgensi: " + urgensi,
-      "",
-      "Detail:",
-      f.detail.value.trim()
-    ].join("\n");
-    const w = window.open("https://wa.me/" + COMPLAINT_WA + "?text=" + encodeURIComponent(text), "_blank", "noopener");
-    if (w){
-      f.reset();
-      closeComplaint();
-      if (typeof showToast === "function") showToast("Komplain disiapkan di WhatsApp");
-    } else if (typeof showToast === "function"){
-      showToast("Pop-up diblokir, izinkan pop-up lalu coba lagi");
-    }
-  });
-</script>
+    imgEl.style.display = "none";
+    imgEl.parentElement.textContent = icon;
+  }
 
-  <!-- MODAL KOMPLAIN SERVIS -->
-  <div class="complaint-overlay" id="complaintOverlay" aria-hidden="true">
-    <div class="complaint-modal" role="dialog" aria-modal="true" aria-labelledby="complaintTitle">
-      <button type="button" class="complaint-close" onclick="closeComplaint()" aria-label="Tutup formulir">✕</button>
-      <h3 id="complaintTitle">🛠️ Formulir Komplain Servis</h3>
-      <p class="form-sub">Kolom bertanda <span style="color:var(--terracotta);font-weight:800;">*</span> wajib diisi. Pesan akan dikirim ke WhatsApp admin kami.</p>
-      <form id="complaintForm" novalidate>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="kNama">Nama <span class="req">*</span></label>
-            <input type="text" id="kNama" name="nama" placeholder="Nama lengkap Anda" autocomplete="name">
-            <span class="err">Nama wajib diisi.</span>
-          </div>
-          <div class="form-group">
-            <label for="kHp">No. WhatsApp <span class="req">*</span></label>
-            <input type="tel" id="kHp" name="hp" placeholder="08xxxxxxxxxx" autocomplete="tel" inputmode="tel">
-            <span class="err">Masukkan nomor yang valid (9–14 digit).</span>
-          </div>
+  function renderComplaintProducts(){
+    const grid = document.getElementById("cfProdGrid");
+    if (!grid) return;
+    const filtered = cfActiveCat === "all" ? CF_PRODUCTS : CF_PRODUCTS.filter(p => p.cat === cfActiveCat);
+    grid.innerHTML = filtered.map(p => {
+      const isSel = cfSelectedProducts.has(p.id);
+      const safeId = p.id.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      const safeFallback = (p.fallbackImg || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      const thumb = p.img
+        ? `<img src="${p.img}" alt="${p.name}" loading="lazy" onerror="handlePickerImgError(this,'${safeFallback}','${p.icon}')">`
+        : p.icon;
+      return `<button type="button" class="cf-prod-card${isSel ? " selected" : ""}" onclick="toggleComplaintProduct('${safeId}')">
+        <div class="cf-prod-thumb">${thumb}</div>
+        <div class="cf-prod-meta">
+          <div class="cf-prod-name">${p.name}</div>
+          <div class="cf-prod-price">${fmt(p.price)}${p.unit ? " · " + p.unit : ""}</div>
         </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="kJenis">Jenis Komplain <span class="req">*</span></label>
-            <select id="kJenis" name="jenis">
-              <option value="">— Pilih jenis komplain —</option>
-              <option>Kualitas produk</option>
-              <option>Pengiriman terlambat</option>
-              <option>Barang tidak sesuai pesanan</option>
-              <option>Barang rusak / kurang</option>
-              <option>Pelayanan admin / kurir</option>
-              <option>Pembayaran / harga</option>
-              <option>Lainnya</option>
-            </select>
-            <span class="err">Pilih jenis komplain.</span>
-          </div>
-          <div class="form-group">
-            <label for="kPesanan">No. / Tanggal Pesanan</label>
-            <input type="text" id="kPesanan" name="pesanan" placeholder="Opsional, mis. 12 Des 2026">
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="kDetail">Detail Komplain <span class="req">*</span></label>
-          <textarea id="kDetail" name="detail" placeholder="Ceritakan kronologi atau masalah yang Anda alami…"></textarea>
-          <span class="err">Detail komplain minimal 10 karakter.</span>
-        </div>
-        <div class="form-group">
-          <label>Tingkat Urgensi</label>
-          <div class="urgency-row">
-            <input type="radio" name="urgensi" id="u1" value="Biasa" checked><label for="u1">Biasa</label>
-            <input type="radio" name="urgensi" id="u2" value="Penting"><label for="u2">Penting</label>
-            <input type="radio" name="urgensi" id="u3" value="Mendesak"><label for="u3">Mendesak</label>
-          </div>
-        </div>
-        <button type="submit" class="btn-komplain">📨 Kirim Komplain via WhatsApp</button>
-        <p class="form-note">WhatsApp akan terbuka dengan pesan yang sudah terisi. Tinggal tekan kirim.</p>
-      </form>
-    </div>
-  </div>
+        <span class="cf-prod-check">${isSel ? "✓" : ""}</span>
+      </button>`;
+    }).join("");
+  }
+
+  function renderSelectedProductsBar(){
+    const bar = document.getElementById("cfSelectedBar");
+    const clearBtn = document.getElementById("cfClearProducts");
+    const count = cfSelectedProducts.size;
+    if (clearBtn){
+      clearBtn.textContent = `Hapus Pilihan (${count})`;
+      clearBtn.disabled = count === 0;
+    }
+    if (!bar) return;
+    if (count === 0){
+      bar.innerHTML = `<span class="cf-selected-label">Produk dipilih (0):</span><span class="cf-selected-empty">Belum ada produk dipilih</span>`;
+      return;
+    }
+    const chips = Array.from(cfSelectedProducts.values()).map(p => {
+      const safeId = p.id.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      return `<button type="button" class="cf-sel-chip" onclick="toggleComplaintProduct('${safeId}')">${p.name} <span>&times;</span></button>`;
+    }).join("");
+    bar.innerHTML = `<span class="cf-selected-label">Produk dipilih (${count}):</span>${chips}`;
+  }
+
+  function setComplaintCat(cat){
+    cfActiveCat = cat;
+    renderComplaintCategories();
+    renderComplaintProducts();
+  }
+
+  function toggleComplaintProduct(id){
+    const item = CF_PRODUCTS.find(p => p.id === id);
+    if (!item) return;
+    if (cfSelectedProducts.has(id)) cfSelectedProducts.delete(id);
+    else cfSelectedProducts.set(id, item);
+    renderComplaintProducts();
+    renderSelectedProductsBar();
+  }
+
+  function clearSelectedProducts(){
+    cfSelectedProducts.clear();
+    renderComplaintProducts();
+    renderSelectedProductsBar();
+  }
+
+  function renderComplaintSubcats(){
+    const list = CF_SUBCATEGORIES[cfMode] || CF_SUBCATEGORIES.produk;
+    if (!list.some(s => s.id === cfActiveSubcat)) cfActiveSubcat = list[0].id;
+    const pillsWrap = document.getElementById("cfSubcatPills");
+    const hintEl = document.getElementById("cfSubcatHint");
+    const labelEl = document.getElementById("cfSubcatLabel");
+    if (labelEl){
+      labelEl.innerHTML = (cfMode === "produk"
+        ? "2. Pilih Bagian Keluhan Produk "
+        : "1. Pilih Bagian Layanan yang Dikeluhkan ") + '<span class="req" style="color:var(--terracotta);">*</span>';
+    }
+    if (pillsWrap){
+      pillsWrap.innerHTML = list.map(s =>
+        `<button type="button" class="cf-subcat-pill${cfActiveSubcat === s.id ? " active" : ""}" onclick="setComplaintSubcat('${s.id.replace(/'/g, "\\'")}')">${s.id}</button>`
+      ).join("");
+    }
+    const activeObj = list.find(s => s.id === cfActiveSubcat) || list[0];
+    if (hintEl && activeObj){
+      hintEl.innerHTML = `<strong>${activeObj.id}:</strong> ${activeObj.desc}`;
+    }
+  }
+
+  function setComplaintSubcat(subId){
+    cfActiveSubcat = subId;
+    renderComplaintSubcats();
+  }
+
+  function updatePickerVisibility(){
+    const pickerBox = document.getElementById("cfPickerBox");
+    const optToggle = document.getElementById("cfOptionalToggle");
+    const pickerTitle = document.getElementById("cfPickerTitle");
+    const optArrow = document.getElementById("cfOptionalArrow");
+    if (!pickerBox || !optToggle) return;
+    if (cfMode === "produk"){
+      optToggle.style.display = "none";
+      pickerBox.style.display = "block";
+      if (pickerTitle) pickerTitle.textContent = "📦 1. Klik Produk yang Ingin Dikomplain (Bisa Pilih Lebih dari Satu)";
+    } else {
+      optToggle.style.display = "flex";
+      pickerBox.style.display = cfShowOptionalPicker ? "block" : "none";
+      if (pickerTitle) pickerTitle.textContent = "📦 Produk Terkait Pesanan (Opsional — Bisa Pilih Lebih dari Satu)";
+      if (optArrow) optArrow.textContent = cfShowOptionalPicker ? "Sembunyikan ▴" : "Tampilkan ▾";
+    }
+  }
+
+  function toggleOptionalPicker(){
+    cfShowOptionalPicker = !cfShowOptionalPicker;
+    updatePickerVisibility();
+  }
+
+  function setComplaintMode(mode){
+    cfMode = mode === "servis" ? "servis" : "produk";
+    document.querySelectorAll("[data-cf-mode]").forEach(el => {
+      el.classList.toggle("active", el.dataset.cfMode === cfMode);
+    });
+    updatePickerVisibility();
+    renderComplaintSubcats();
+  }
+
+  function openComplaint(mode){
+    if (mode === "produk" || mode === "servis") setComplaintMode(mode);
+    else setComplaintMode("produk");
+    renderComplaintCategories();
+    renderComplaintProducts();
+    renderSelectedProductsBar();
+    document.getElementById("complaintOverlay").classList.add("active");
+    document.body.style.overflow = "hidden";
+    setTimeout(()=>document.getElementById("cfName").focus(), 100);
+  }
+  function closeComplaint(){
+    document.getElementById("complaintOverlay").classList.remove("active");
+    document.body.style.overflow = "";
+  }
+  document.getElementById("complaintOverlay").addEventListener("click", e => {
+    if (e.target.id === "complaintOverlay") closeComplaint();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeComplaint();
+  });
+
+  const cfMessage = document.getElementById("cfMessage");
+  if (cfMessage){
+    cfMessage.addEventListener("input", () => {
+      document.getElementById("cfCharCount").textContent = cfMessage.value.length;
+    });
+  }
+
+  function submitComplaint(e){
+    e.preventDefault();
+    const name    = document.getElementById("cfName").value.trim();
+    const phone   = document.getElementById("cfPhone").value.trim();
+    const orderId = document.getElementById("cfOrderId").value.trim();
+    const message = document.getElementById("cfMessage").value.trim();
+    const jenisLabel = cfMode === "produk" ? "📦 Komplain Produk" : "🛠️ Komplain Servis";
+
+    if (!name || !phone || !message){
+      alert("Mohon lengkapi semua kolom bertanda *");
+      return;
+    }
+
+    const produkList = Array.from(cfSelectedProducts.values())
+      .map(p => `• ${p.name} (${p.unit || "-"} · ${fmt(p.price)})`)
+      .join("\n");
+
+    const pesan =
+`*FORMULIR KOMPLAIN & SERVIS — Anagata*
+━━━━━━━━━━━━━━━━━━
+
+🏷️ *Jenis Komplain:* ${jenisLabel}
+📌 *Bagian Keluhan:* ${cfActiveSubcat}
+👤 *Nama:* ${name}
+📱 *WhatsApp:* ${phone}
+🆔 *Kode Pesanan:* ${orderId || "-"}
+${produkList ? `\n🛒 *Produk Terkait (${cfSelectedProducts.size}):*\n${produkList}\n` : ""}
+📝 *Detail Keluhan:*
+${message}
+
+━━━━━━━━━━━━━━━━━━
+Mohon segera ditindaklanjuti. Terima kasih 🙏`;
+
+    const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(pesan)}`;
+    const win = window.open(url, "_blank");
+    if (!win) window.location.href = url;
+    closeComplaint();
+    e.target.reset();
+    clearSelectedProducts();
+    cfShowOptionalPicker = false;
+    setComplaintMode("produk");
+    document.getElementById("cfCharCount").textContent = "0";
+    if (typeof showToast === "function") showToast("Laporan komplain siap dikirim via WhatsApp");
+  }
+
+  renderComplaintCategories();
+  renderComplaintProducts();
+  renderSelectedProductsBar();
+  renderComplaintSubcats();
+</script>
 </body>
 </html>

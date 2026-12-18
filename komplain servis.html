@@ -2,11 +2,21 @@
 <div class="kontak-item" style="border-bottom:none; padding-top:22px;">
   <div class="kontak-icon" style="background:rgba(184,92,56,.12);">🛠️</div>
   <div>
-    <h4>Komplain / Servis</h4>
-    <p style="margin-bottom:10px;">Ada kendala dengan pesanan Anda?</p>
-    <button type="button" onclick="openComplaint()" 
-      style="border:none;cursor:pointer;font-family:inherit;background:var(--terracotta);color:#fff;font-weight:800;font-size:.85rem;padding:10px 20px;border-radius:10px;box-shadow:0 6px 16px rgba(184,92,56,.3);transition:all .2s;">
-      🛠️ Buka Formulir Komplain
-    </button>
+    <h4>Komplain Produk &amp; Servis</h4>
+    <p style="margin-bottom:8px;">Pilih jenis kendala agar langsung ditangani tim terkait:</p>
+    <div style="font-size:.8rem;color:var(--ink-soft);line-height:1.55;margin-bottom:12px;">
+      <div><strong>📦 Komplain Produk:</strong> Barang rusak, kemasan bocor, salah/kurang item, timbangan, atau retur.</div>
+      <div><strong>🛠️ Komplain Servis:</strong> Pelayanan admin, keterlambatan kurir/pengiriman, antrean, atau pembayaran.</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" onclick="openComplaint('produk')" 
+        style="border:none;cursor:pointer;font-family:inherit;background:var(--terracotta);color:#fff;font-weight:800;font-size:.85rem;padding:10px 20px;border-radius:10px;box-shadow:0 6px 16px rgba(184,92,56,.3);transition:all .2s;">
+        📦 Komplain Produk
+      </button>
+      <button type="button" onclick="openComplaint('servis')" 
+        style="border:none;cursor:pointer;font-family:inherit;background:var(--ink);color:#fff;font-weight:800;font-size:.85rem;padding:10px 20px;border-radius:10px;box-shadow:0 6px 16px rgba(36,31,26,.2);transition:all .2s;">
+        🛠️ Komplain Servis
+      </button>
+    </div>
   </div>
 </div>

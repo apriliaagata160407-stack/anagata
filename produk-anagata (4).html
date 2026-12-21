@@ -9,28 +9,35 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --cream:#f7f1e8;--cream-2:#efe6d8;--ink:#241f1a;--ink-soft:#6b6058;
-    --terracotta:#b85c38;--terracotta-dark:#9d4a2b;--sage:#77855f;--sage-dark:#5d6b48;
-    --gold:#c9973f;--gold-light:#e6c887;--white:#fffdf9;--line:#e3d8c7;
-    --shadow-sm:0 2px 12px rgba(60,45,30,.07);
-    --shadow-md:0 14px 40px rgba(60,45,30,.12);
-    --shadow-lg:0 30px 70px rgba(60,45,30,.20);
+    --cream:#fbf6ee;--cream-2:#f3e8d7;--ink:#221b15;--ink-soft:#63574d;
+    --terracotta:#c8522b;--terracotta-dark:#a23e1d;--terracotta-light:#e87a4d;
+    --sage:#5b7a53;--sage-dark:#445e3d;
+    --gold:#d6962c;--gold-light:#f3cf7a;--coral:#d96245;--teal:#3d7a73;
+    --white:#fffdf9;--line:#e6d8c3;
+    --shadow-sm:0 4px 16px rgba(68,45,24,.07);
+    --shadow-md:0 16px 42px rgba(68,45,24,.12);
+    --shadow-lg:0 30px 72px rgba(58,36,18,.20);
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
     font-family:'Plus Jakarta Sans',system-ui,sans-serif;
-    background:var(--cream);color:var(--ink);
+    background:linear-gradient(180deg, #fcf8f2 0%, #f7efe2 50%, #fbf5eb 100%);
+    color:var(--ink);
     min-height:100vh;line-height:1.6;
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;padding-top:82px;
   }
   body::before{
     content:"";position:fixed;inset:0;
-    background-image:radial-gradient(rgba(184,92,56,.035) 1px, transparent 1px),
-      radial-gradient(rgba(119,133,95,.03) 1px, transparent 1px);
-    background-size:24px 24px, 38px 38px;
-    background-position:0 0, 12px 18px;
+    background-image:
+      radial-gradient(60% 50% at 10% 10%, rgba(232,122,77,.09), transparent 65%),
+      radial-gradient(50% 45% at 90% 25%, rgba(214,150,44,.09), transparent 65%),
+      radial-gradient(55% 50% at 50% 85%, rgba(91,122,83,.08), transparent 65%),
+      radial-gradient(rgba(200,82,43,.04) 1px, transparent 1px),
+      radial-gradient(rgba(91,122,83,.035) 1px, transparent 1px);
+    background-size:100% 100%, 100% 100%, 100% 100%, 24px 24px, 38px 38px;
+    background-position:0 0, 0 0, 0 0, 0 0, 12px 18px;
     pointer-events:none;z-index:0;
   }
   .container{max-width:1180px;margin:0 auto;padding:0 26px;position:relative;z-index:1;}
@@ -38,14 +45,19 @@
   /* HEADER */
   header.site-header{
     position:fixed;top:0;left:0;right:0;z-index:100;
-    background:rgba(247,241,232,.9);
-    backdrop-filter:blur(20px) saturate(1.3);
-    border-bottom:1px solid var(--line);
+    background:rgba(252,248,242,.88);
+    backdrop-filter:blur(20px) saturate(1.4);
+    border-bottom:1px solid rgba(200,82,43,.14);
+    box-shadow:0 2px 18px rgba(68,45,24,.05);
     transition:all .35s ease;
   }
+  header.site-header::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--terracotta),var(--gold),var(--sage),var(--teal));
+  }
   header.site-header.scrolled{
-    background:rgba(247,241,232,.98);
-    box-shadow:0 4px 24px rgba(60,45,30,.1);
+    background:rgba(252,248,242,.97);
+    box-shadow:0 8px 28px rgba(68,45,24,.1);
   }
   .header-inner{
     max-width:1180px;margin:0 auto;padding:12px 26px;
@@ -56,30 +68,34 @@
   .logo-img{
     width:52px;height:52px;border-radius:14px;
     object-fit:cover;object-position:center;
-    border:1.5px solid var(--line);
-    box-shadow:0 6px 18px rgba(60,45,30,.12);
+    border:2px solid rgba(214,150,44,.45);
+    box-shadow:0 6px 18px rgba(200,82,43,.18);
     background:var(--cream);
     transition:transform .25s ease, box-shadow .25s ease;
     display:block;
   }
   .logo:hover .logo-img{
     transform:scale(1.04) rotate(-2deg);
-    box-shadow:0 10px 24px rgba(184,92,56,.22);
+    box-shadow:0 10px 26px rgba(200,82,43,.28);
   }
   .logo-text{display:flex;flex-direction:column;line-height:1;}
   .logo-text .name{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:700;letter-spacing:-.03em;color:var(--ink);}
-  .logo-text .tag{font-size:.56rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-soft);margin-top:4px;}
+  .logo-text .tag{font-size:.56rem;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--terracotta);margin-top:4px;}
 
-  nav.main-nav{display:flex;align-items:center;gap:3px;flex-wrap:wrap;}
+  nav.main-nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap;}
   nav.main-nav a{
     color:var(--ink-soft);text-decoration:none;font-size:.84rem;font-weight:600;
     padding:9px 15px;border-radius:10px;transition:all .22s;white-space:nowrap;position:relative;
   }
-  nav.main-nav a:hover{color:var(--terracotta);background:rgba(184,92,56,.08);}
-  nav.main-nav a.active{color:#fff;background:var(--terracotta);box-shadow:0 6px 18px rgba(184,92,56,.3);}
+  nav.main-nav a:hover{color:var(--terracotta);background:rgba(200,82,43,.09);}
+  nav.main-nav a.active{
+    color:#fff;
+    background:linear-gradient(135deg,var(--terracotta),var(--terracotta-light));
+    box-shadow:0 6px 18px rgba(200,82,43,.32);
+  }
   nav.main-nav a.active::after{
     content:"";position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
-    width:6px;height:6px;border-radius:50%;background:var(--terracotta);
+    width:6px;height:6px;border-radius:50%;background:var(--gold);
   }
 
   .header-actions{display:flex;align-items:center;gap:12px;}
@@ -88,26 +104,31 @@
     background:var(--white);padding:10px 17px;border-radius:30px;border:1px solid var(--line);
     white-space:nowrap;text-decoration:none;transition:all .22s;box-shadow:var(--shadow-sm);
   }
-  .contact-pill:hover{background:rgba(37,211,102,.1);border-color:#25D366;transform:translateY(-1px);}
+  .contact-pill:hover{background:rgba(37,211,102,.12);border-color:#25D366;color:#147a3c;transform:translateY(-1px);}
   .contact-pill .dot{
-    width:8px;height:8px;border-radius:50%;background:var(--sage);
-    box-shadow:0 0 0 4px rgba(119,133,95,.18);animation:pulse 2.5s infinite;
+    width:8px;height:8px;border-radius:50%;background:#25D366;
+    box-shadow:0 0 0 4px rgba(37,211,102,.2);animation:pulse 2.5s infinite;
   }
-  @keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(119,133,95,.18);}50%{box-shadow:0 0 0 7px rgba(119,133,95,.08);}}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(37,211,102,.2);}50%{box-shadow:0 0 0 7px rgba(37,211,102,.08);}}
 
   .cart-btn{
     position:relative;border:none;cursor:pointer;
-    background:var(--ink);color:var(--cream);
+    background:linear-gradient(135deg,#2a2119,var(--terracotta-dark));color:var(--cream);
     font-family:inherit;font-weight:700;font-size:.82rem;
     padding:11px 18px;border-radius:30px;
     display:flex;align-items:center;gap:8px;
-    transition:.25s;box-shadow:var(--shadow-sm);
+    transition:.25s;box-shadow:0 6px 18px rgba(42,33,25,.24);
   }
-  .cart-btn:hover{background:var(--terracotta);transform:translateY(-2px);box-shadow:0 10px 24px rgba(184,92,56,.35);}
+  .cart-btn:hover{
+    background:linear-gradient(135deg,var(--terracotta),var(--gold));
+    color:#fff;transform:translateY(-2px);box-shadow:0 10px 24px rgba(200,82,43,.36);
+  }
   .cart-count{
-    position:absolute;top:-6px;right:-6px;background:var(--gold);color:var(--ink);
+    position:absolute;top:-6px;right:-6px;
+    background:linear-gradient(135deg,#ffcf5c,var(--gold));color:var(--ink);
     font-size:.66rem;font-weight:800;min-width:21px;height:21px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid var(--cream);
+    display:flex;align-items:center;justify-content:center;padding:0 5px;
+    border:2px solid var(--cream);box-shadow:0 2px 6px rgba(0,0,0,.18);
   }
 
   /* HERO */
@@ -261,90 +282,203 @@
     text-transform:uppercase;color:rgba(247,241,232,.7);}
 
   /* PRODUK */
-  .produk-section{padding:50px 0 70px;}
-  .produk-head{text-align:center;margin-bottom:30px;}
+  .produk-section{padding:50px 0 76px;}
+  .produk-head{text-align:center;margin-bottom:26px;}
+  .produk-toolbar{
+    display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
+    max-width:760px;margin:0 auto 22px;
+  }
+  .produk-search{
+    flex:1;min-width:260px;position:relative;display:flex;align-items:center;
+    background:rgba(255,253,249,.95);border:1.5px solid rgba(214,150,44,.28);
+    border-radius:16px;box-shadow:var(--shadow-sm);
+    transition:border-color .22s, box-shadow .22s;
+  }
+  .produk-search:focus-within{
+    border-color:var(--terracotta);
+    box-shadow:0 0 0 4px rgba(200,82,43,.12), var(--shadow-sm);
+  }
+  .produk-search .ps-icon{padding-left:16px;font-size:.98rem;opacity:.75;pointer-events:none;}
+  .produk-search input{
+    width:100%;border:none;background:transparent;outline:none;
+    font-family:inherit;font-size:.9rem;font-weight:500;color:var(--ink);
+    padding:13px 38px 13px 10px;
+  }
+  .produk-search input::placeholder{color:var(--ink-soft);opacity:.75;}
+  .produk-search .ps-clear{
+    position:absolute;right:10px;width:26px;height:26px;border-radius:50%;
+    border:none;background:var(--cream-2);color:var(--ink-soft);
+    font-size:1rem;line-height:1;cursor:pointer;display:grid;place-items:center;transition:all .18s;
+  }
+  .produk-search .ps-clear:hover{background:var(--terracotta);color:#fff;}
+  .produk-search .ps-clear[hidden]{display:none;}
+  .produk-result-pill{
+    font-size:.78rem;font-weight:800;letter-spacing:.03em;
+    color:var(--terracotta-dark);
+    background:linear-gradient(135deg,rgba(200,82,43,.1),rgba(214,150,44,.14));
+    border:1px solid rgba(200,82,43,.22);
+    padding:11px 16px;border-radius:14px;white-space:nowrap;
+  }
   .filter-bar{
     display:flex;gap:8px;flex-wrap:wrap;justify-content:center;
-    margin:0 auto 40px;padding:8px;
-    background:rgba(255,253,249,.85);backdrop-filter:blur(10px);
-    border-radius:16px;border:1px solid var(--line);
-    box-shadow:var(--shadow-sm);max-width:fit-content;
+    margin:0 auto 42px;padding:9px;
+    background:rgba(255,253,249,.92);backdrop-filter:blur(12px);
+    border-radius:18px;border:1.5px solid rgba(214,150,44,.25);
+    box-shadow:0 10px 28px rgba(68,45,24,.08);max-width:fit-content;
   }
   .filter-btn{
     border:none;background:transparent;font-family:inherit;
     font-size:.8rem;font-weight:700;color:var(--ink-soft);
-    padding:10px 18px;border-radius:11px;cursor:pointer;
+    padding:10px 16px;border-radius:12px;cursor:pointer;
     transition:all .22s;white-space:nowrap;
     display:flex;align-items:center;gap:6px;
   }
-  .filter-btn:hover{background:var(--cream-2);color:var(--terracotta);}
-  .filter-btn.active{background:var(--terracotta);color:#fff;box-shadow:0 6px 16px rgba(184,92,56,.3);}
+  .filter-btn:hover{background:rgba(200,82,43,.09);color:var(--terracotta);}
+  .filter-btn.active{
+    background:linear-gradient(135deg,var(--terracotta),var(--terracotta-light));
+    color:#fff;box-shadow:0 6px 18px rgba(200,82,43,.32);
+  }
   .filter-btn .count{
     font-size:.66rem;font-weight:800;padding:2px 7px;border-radius:20px;
-    background:rgba(255,255,255,.25);
+    background:rgba(255,255,255,.26);
   }
   .filter-btn:not(.active) .count{background:var(--cream-2);color:var(--ink-soft);}
 
-  .category-group{margin-bottom:44px;}
+  .category-group{margin-bottom:50px;}
   .category-group.hidden{display:none;}
   .category-head{
-    display:flex;align-items:center;gap:18px;margin-bottom:28px;
-    padding-bottom:20px;border-bottom:2px solid var(--line);
+    display:flex;align-items:center;gap:18px;margin-bottom:26px;
+    padding:18px 22px;border-radius:22px;
+    background:linear-gradient(95deg, rgba(255,253,249,.97), rgba(243,232,215,.58));
+    border:1px solid var(--line);border-left:5px solid var(--terracotta);
+    box-shadow:var(--shadow-sm);
   }
   .category-icon{
-    width:68px;height:68px;border-radius:18px;
-    display:grid;place-items:center;font-size:1.95rem;flex-shrink:0;
-    background:linear-gradient(145deg,rgba(184,92,56,.15),rgba(201,151,63,.16));
-    border:1px solid rgba(184,92,56,.18);
+    width:62px;height:62px;border-radius:17px;
+    display:grid;place-items:center;font-size:1.9rem;flex-shrink:0;
+    background:linear-gradient(145deg,rgba(200,82,43,.16),rgba(214,150,44,.2));
+    border:1px solid rgba(200,82,43,.2);
   }
   .category-info{flex:1;min-width:0;}
   .category-info h3{
-    font-family:'Fraunces',serif;font-size:clamp(1.6rem,3.6vw,2.25rem);
-    font-weight:600;letter-spacing:-.025em;color:var(--ink);line-height:1.15;
-    margin-bottom:6px;
+    font-family:'Fraunces',serif;font-size:clamp(1.55rem,3.4vw,2.15rem);
+    font-weight:600;letter-spacing:-.025em;color:var(--ink);line-height:1.15;margin-bottom:4px;
   }
-  .category-info p{font-size:clamp(.92rem,1.6vw,1.05rem);color:var(--ink-soft);line-height:1.6;}
+  .category-info p{font-size:clamp(.88rem,1.5vw,1rem);color:var(--ink-soft);line-height:1.55;}
   .category-badge{
-    font-size:.82rem;font-weight:800;letter-spacing:.06em;
-    color:var(--sage-dark);background:rgba(119,133,95,.15);
-    padding:10px 20px;border-radius:30px;white-space:nowrap;flex-shrink:0;
+    font-size:.8rem;font-weight:800;letter-spacing:.05em;
+    color:var(--sage-dark);background:rgba(91,122,83,.16);
+    border:1px solid rgba(91,122,83,.22);
+    padding:9px 18px;border-radius:30px;white-space:nowrap;flex-shrink:0;
   }
+  .category-group[data-category="beras"] .category-head{border-left-color:#d6962c;}
+  .category-group[data-category="beras"] .category-icon{background:linear-gradient(145deg,rgba(214,150,44,.24),rgba(243,207,122,.28));border-color:rgba(214,150,44,.32);}
+  .category-group[data-category="beras"] .category-badge{color:#8a5b10;background:rgba(214,150,44,.18);border-color:rgba(214,150,44,.3);}
+  .category-group[data-category="beras"] .product-card::before{background:linear-gradient(90deg,#d6962c,#f3cf7a);}
+  .category-group[data-category="tepung"] .category-head{border-left-color:#c87a3b;}
+  .category-group[data-category="tepung"] .category-icon{background:linear-gradient(145deg,rgba(200,122,59,.2),rgba(243,207,122,.22));border-color:rgba(200,122,59,.28);}
+  .category-group[data-category="tepung"] .product-card::before{background:linear-gradient(90deg,#c87a3b,#e6b078);}
+  .category-group[data-category="minyak"] .category-head{border-left-color:#d98a1e;}
+  .category-group[data-category="minyak"] .category-icon{background:linear-gradient(145deg,rgba(242,175,55,.26),rgba(217,138,30,.18));border-color:rgba(217,138,30,.32);}
+  .category-group[data-category="minyak"] .category-badge{color:#945609;background:rgba(242,175,55,.2);border-color:rgba(217,138,30,.3);}
+  .category-group[data-category="minyak"] .product-card::before{background:linear-gradient(90deg,#e09a26,#f5cb6e);}
+  .category-group[data-category="gula"] .category-head{border-left-color:#a85c38;}
+  .category-group[data-category="gula"] .product-card::before{background:linear-gradient(90deg,#a85c38,#d98a5b);}
+  .category-group[data-category="garam"] .category-head{border-left-color:#3d7a73;}
+  .category-group[data-category="garam"] .category-icon{background:linear-gradient(145deg,rgba(61,122,115,.2),rgba(119,179,163,.22));border-color:rgba(61,122,115,.28);}
+  .category-group[data-category="garam"] .category-badge{color:#265b55;background:rgba(61,122,115,.15);border-color:rgba(61,122,115,.25);}
+  .category-group[data-category="garam"] .product-card::before{background:linear-gradient(90deg,#3d7a73,#77b3a3);}
+  .category-group[data-category="mie"] .category-head{border-left-color:#cf502e;}
+  .category-group[data-category="mie"] .category-icon{background:linear-gradient(145deg,rgba(207,80,46,.22),rgba(232,122,77,.2));border-color:rgba(207,80,46,.28);}
+  .category-group[data-category="mie"] .category-badge{color:#9e3418;background:rgba(207,80,46,.14);border-color:rgba(207,80,46,.25);}
+  .category-group[data-category="mie"] .product-card::before{background:linear-gradient(90deg,#cf502e,#f08a62);}
+  .category-group[data-category="susu"] .category-head{border-left-color:#4b7899;}
+  .category-group[data-category="susu"] .category-icon{background:linear-gradient(145deg,rgba(75,120,153,.2),rgba(133,178,209,.22));border-color:rgba(75,120,153,.28);}
+  .category-group[data-category="susu"] .category-badge{color:#2f5570;background:rgba(75,120,153,.15);border-color:rgba(75,120,153,.25);}
+  .category-group[data-category="susu"] .product-card::before{background:linear-gradient(90deg,#4b7899,#85b2d1);}
+  .category-group[data-category="snack"] .category-head{border-left-color:#a8495c;}
+  .category-group[data-category="snack"] .category-icon{background:linear-gradient(145deg,rgba(168,73,92,.2),rgba(224,122,140,.2));border-color:rgba(168,73,92,.28);}
+  .category-group[data-category="snack"] .category-badge{color:#7d2c3d;background:rgba(168,73,92,.14);border-color:rgba(168,73,92,.24);}
+  .category-group[data-category="snack"] .product-card::before{background:linear-gradient(90deg,#a8495c,#e07a8c);}
+  .category-group[data-category="bumbu"] .category-head{border-left-color:#b86228;}
+  .category-group[data-category="bumbu"] .product-card::before{background:linear-gradient(90deg,#b86228,#e89b54);}
+  .category-group[data-category="rumah"] .category-head{border-left-color:#4d7d63;}
+  .category-group[data-category="rumah"] .category-icon{background:linear-gradient(145deg,rgba(77,125,99,.22),rgba(128,176,149,.22));border-color:rgba(77,125,99,.28);}
+  .category-group[data-category="rumah"] .category-badge{color:#2f5c44;background:rgba(77,125,99,.15);border-color:rgba(77,125,99,.25);}
+  .category-group[data-category="rumah"] .product-card::before{background:linear-gradient(90deg,#4d7d63,#80b095);}
 
-  .product-grid{
-    display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
-    gap:26px;
-  }
+  .product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;}
+  @media (max-width:980px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}}
   .product-card{
-    background:rgba(255,253,249,.96);backdrop-filter:blur(6px);
+    background:linear-gradient(180deg, rgba(255,254,251,.99) 0%, rgba(251,244,234,.96) 100%);
+    backdrop-filter:blur(6px);
     border-radius:24px;border:1px solid var(--line);overflow:hidden;
-    display:flex;flex-direction:column;
-    transition:transform .3s cubic-bezier(.2,.7,.3,1), box-shadow .3s;
+    display:flex;flex-direction:column;box-shadow:var(--shadow-sm);
+    transition:transform .32s cubic-bezier(.2,.7,.3,1), box-shadow .32s;
     position:relative;
+  }
+  .product-card.hidden{display:none;}
+  .product-card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:4px;z-index:2;
+    background:linear-gradient(90deg,var(--terracotta),var(--gold));
+    transform:scaleX(.32);transform-origin:left;transition:transform .35s ease;
   }
   .product-card::after{
     content:"";position:absolute;inset:0;border-radius:24px;
     border:2px solid transparent;transition:.3s;pointer-events:none;
   }
-  .product-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);}
-  .product-card:hover::after{border-color:rgba(184,92,56,.35);}
+  .product-card:hover{transform:translateY(-7px);box-shadow:0 22px 46px rgba(145,68,32,.17);}
+  .product-card:hover::before{transform:scaleX(1);}
+  .product-card:hover::after{border-color:rgba(200,82,43,.38);}
   .product-image{
-    height:230px;background:linear-gradient(160deg,var(--cream-2),#e9dcc9);
+    aspect-ratio:4 / 3;height:auto;
+    background:radial-gradient(circle at 50% 42%, #fffaf2 0%, #eddec8 100%);
     display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;
-    padding:10px;
+    padding:12px;
   }
   .product-image img{
     width:100%;height:100%;object-fit:cover;object-position:center center;
-    border-radius:16px;display:block;transition:transform .5s ease;
+    border-radius:16px;display:block;transition:transform .55s cubic-bezier(.2,.7,.3,1);
+    box-shadow:0 6px 18px rgba(60,45,30,.1);border:1px solid rgba(255,255,255,.7);
   }
-  .product-card:hover .product-image img{transform:scale(1.05);}
+  .product-card:hover .product-image img{transform:scale(1.06);}
   .product-image .placeholder-text{color:#b3a897;font-size:.82rem;text-align:center;padding:12px;line-height:1.5;font-weight:600;}
   .product-image .ph-icon{font-size:2.1rem;display:block;margin-bottom:6px;opacity:.5;}
-  .product-info{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1;}
-  .product-name{font-size:1.15rem;font-weight:700;color:var(--ink);line-height:1.35;margin-bottom:4px;}
-  .product-unit{font-size:.84rem;font-weight:600;color:var(--ink-soft);letter-spacing:.04em;
-    text-transform:uppercase;margin-bottom:16px;}
-  .price-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;}
-  .product-price{font-family:'Fraunces',serif;font-size:1.45rem;font-weight:700;color:var(--terracotta);letter-spacing:-.01em;}
+  .product-info{padding:18px 22px 22px;display:flex;flex-direction:column;flex:1;}
+  .product-name{font-size:1.12rem;font-weight:700;color:var(--ink);line-height:1.35;margin-bottom:8px;}
+  .product-unit{
+    display:inline-flex;align-items:center;width:fit-content;
+    font-size:.72rem;font-weight:800;color:var(--terracotta-dark);letter-spacing:.06em;
+    text-transform:uppercase;margin-bottom:16px;
+    background:rgba(200,82,43,.09);border:1px solid rgba(200,82,43,.16);
+    padding:4px 11px;border-radius:999px;
+  }
+  .price-row{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin-top:auto;padding-top:14px;border-top:1px dashed rgba(200,82,43,.22);
+  }
+  .product-price{font-family:'Fraunces',serif;font-size:1.42rem;font-weight:700;color:var(--terracotta);letter-spacing:-.01em;line-height:1.05;}
+  .product-price::before{
+    content:"Harga";display:block;font-family:'Plus Jakarta Sans',sans-serif;
+    font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-soft);opacity:.85;margin-bottom:2px;
+  }
+  .produk-empty{
+    text-align:center;padding:48px 24px;margin-top:10px;
+    background:linear-gradient(180deg,rgba(255,253,249,.98),rgba(243,232,215,.65));
+    border:1.5px dashed rgba(200,82,43,.3);border-radius:26px;
+  }
+  .produk-empty[hidden]{display:none;}
+  .produk-empty .pe-icon{font-size:2.6rem;margin-bottom:10px;}
+  .produk-empty h4{font-family:'Fraunces',serif;font-size:1.4rem;color:var(--ink);margin-bottom:6px;}
+  .produk-empty p{font-size:.9rem;color:var(--ink-soft);margin-bottom:18px;}
+  .btn-reset-filter{
+    display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;font-family:inherit;
+    background:linear-gradient(135deg,var(--terracotta),var(--terracotta-light));color:#fff;
+    font-weight:800;font-size:.86rem;padding:11px 22px;border-radius:12px;
+    box-shadow:0 6px 18px rgba(200,82,43,.3);transition:all .22s;
+  }
+  .btn-reset-filter:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(200,82,43,.4);}
 
   /* TOMBOL TAMBAH PREMIUM */
   .add-btn{
@@ -778,31 +912,35 @@
   }
 
 
-/* Halaman produk mandiri */
-body { padding-top: 94px; }
-.product-topbar { position:fixed; top:0; left:0; right:0; z-index:100;
-  display:flex; align-items:center; justify-content:space-between; gap:16px;
-  padding:16px max(24px, calc((100% - 1180px)/2)); background:rgba(247,241,232,.96);
-  border-bottom:1px solid var(--line); backdrop-filter:blur(16px); }
-.product-brand { font-family:'Fraunces',serif; font-size:1.55rem; font-weight:700; color:var(--ink); text-decoration:none; }
-.product-brand span { display:block; font:700 .58rem 'Plus Jakarta Sans',sans-serif; letter-spacing:.2em; color:var(--ink-soft); text-transform:uppercase; }
-.product-topbar .cart-btn { flex-shrink:0; }
-.produk-section { padding-top:42px; }
-@media(max-width:560px){ body{padding-top:82px;} .product-topbar{padding:12px 18px;} .product-brand{font-size:1.3rem;} }
-
 /* Hero video latar belakang */
-.hero.hero-video{min-height:62vh;}
+.hero.hero-video{min-height:58vh;}
 .hero-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
 .hero-bg{animation:none;transform:none;}
+.produk-section{padding-top:46px;}
 @media (prefers-reduced-motion:reduce){.hero-bg video{display:none;}}
 
 </style>
 </head>
 <body>
-<header class="product-topbar">
-  <a class="product-brand" href="index.html">Anagata<span>Sembako Pilihan</span></a>
-  <button type="button" class="cart-btn" onclick="openCart()">🛍️ Keranjang <span class="cart-count" id="cartCount">0</span></button>
-</header>
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+CjxkZWZzPjxjbGlwUGF0aCBpZD0iYyI+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMjAwIiByPSIxNjgiLz48L2NsaXBQYXRoPjwvZGVmcz4KPGNpcmNsZSBjeD0iMjAwIiBjeT0iMjAwIiByPSIxOTAiIGZpbGw9IiNiODVjMzgiLz4KPGNpcmNsZSBjeD0iMjAwIiBjeT0iMjAwIiByPSIxNzkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U2Yzg4NyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSIyIDkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSIyMDAiIGN5PSIyMDAiIHI9IjE2OCIgZmlsbD0iI2Y3ZjFlOCIvPgo8ZyBjbGlwLXBhdGg9InVybCgjYykiPgo8Y2lyY2xlIGN4PSIyMDAiIGN5PSIyNDAiIHI9IjEzMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTZjODg3IiBzdHJva2Utb3BhY2l0eT0iLjU1IiBzdHJva2Utd2lkdGg9IjI2MCIgc3Ryb2tlLWRhc2hhcnJheT0iMzQgMzQiLz4KPGNpcmNsZSBjeD0iMjAwIiBjeT0iMjQwIiByPSI5NiIgZmlsbD0iI2YzZDlhMCIvPgo8L2c+CjxyZWN0IHg9IjExNiIgeT0iMTk2IiB3aWR0aD0iMzgiIGhlaWdodD0iNTIiIHJ4PSI2IiBmaWxsPSIjYzk5NzNmIi8+PHJlY3QgeD0iMTI3IiB5PSIxNzAiIHdpZHRoPSIxNiIgaGVpZ2h0PSIzMCIgcng9IjMiIGZpbGw9IiNjOTk3M2YiLz48cmVjdCB4PSIxMjUiIHk9IjE2MiIgd2lkdGg9IjIwIiBoZWlnaHQ9IjEwIiByeD0iMyIgZmlsbD0iIzlkNGEyYiIvPjxyZWN0IHg9IjEyMCIgeT0iMjEyIiB3aWR0aD0iMzAiIGhlaWdodD0iMjIiIHJ4PSIzIiBmaWxsPSIjZmZmZGY5Ii8+CjxwYXRoIGQ9Ik0yNTAgMjUwIEwyNDYgMTkwIFEyNjIgMTc2IDI5NiAxOTAgTDMwMCAyNTAgWiIgZmlsbD0iI2VmZTZkOCIgc3Ryb2tlPSIjMjQxZjFhIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxwYXRoIGQ9Ik0yNTIgMTkyIFEyNzIgMjA0IDI5NCAxOTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI0MWYxYSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48Y2lyY2xlIGN4PSIyNzMiIGN5PSIyMjQiIHI9IjE0IiBmaWxsPSIjNzc4NTVmIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5OTczZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0yMDAgMjUwIEMxOTYgMjEwIDE4NiAxNzggMTY4IDE0MCIvPjxwYXRoIGQ9Ik0yMDAgMjUwIEMyMDAgMjA1IDIwMCAxNjUgMjAwIDExMiIvPjxwYXRoIGQ9Ik0yMDAgMjUwIEMyMDQgMjEwIDIxNCAxNzggMjMyIDE0MCIvPjwvZz4KPGcgZmlsbD0iI2U2Yzg4NyIgc3Ryb2tlPSIjYzk5NzNmIiBzdHJva2Utd2lkdGg9IjIiPjxlbGxpcHNlIGN4PSIyMDAiIGN5PSIxMTIiIHJ4PSI1IiByeT0iMTAiLz48ZWxsaXBzZSBjeD0iMTkyIiBjeT0iMTMwIiByeD0iNSIgcnk9IjEwIiB0cmFuc2Zvcm09InJvdGF0ZSgtMTggMTkyIDEzMCkiLz48ZWxsaXBzZSBjeD0iMjA4IiBjeT0iMTMwIiByeD0iNSIgcnk9IjEwIiB0cmFuc2Zvcm09InJvdGF0ZSgxOCAyMDggMTMwKSIvPjxlbGxpcHNlIGN4PSIxOTMiIGN5PSIxNTIiIHJ4PSI1IiByeT0iMTAiIHRyYW5zZm9ybT0icm90YXRlKC0xOCAxOTMgMTUyKSIvPjxlbGxpcHNlIGN4PSIyMDciIGN5PSIxNTIiIHJ4PSI1IiByeT0iMTAiIHRyYW5zZm9ybT0icm90YXRlKDE4IDIwNyAxNTIpIi8+PGVsbGlwc2UgY3g9IjE2OCIgY3k9IjE0MCIgcng9IjUiIHJ5PSIxMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTM1IDE2OCAxNDApIi8+PGVsbGlwc2UgY3g9IjE3NiIgY3k9IjE1OCIgcng9IjUiIHJ5PSIxMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTMwIDE3NiAxNTgpIi8+PGVsbGlwc2UgY3g9IjIzMiIgY3k9IjE0MCIgcng9IjUiIHJ5PSIxMCIgdHJhbnNmb3JtPSJyb3RhdGUoMzUgMjMyIDE0MCkiLz48ZWxsaXBzZSBjeD0iMjI0IiBjeT0iMTU4IiByeD0iNSIgcnk9IjEwIiB0cmFuc2Zvcm09InJvdGF0ZSgzMCAyMjQgMTU4KSIvPjwvZz4KPGVsbGlwc2UgY3g9IjIzNiIgY3k9IjI1NiIgcng9IjI2IiByeT0iMTQiIGZpbGw9IiM3Nzg1NWYiIHRyYW5zZm9ybT0icm90YXRlKC0yMCAyMzYgMjU2KSIvPjxlbGxpcHNlIGN4PSIxNjYiIGN5PSIyNTgiIHJ4PSIyNCIgcnk9IjEzIiBmaWxsPSIjNWQ2YjQ4IiB0cmFuc2Zvcm09InJvdGF0ZSgxOCAxNjYgMjU4KSIvPgo8Y2lyY2xlIGN4PSIxNTAiIGN5PSIyNjIiIHI9IjE3IiBmaWxsPSIjYzI0YTJlIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjY0IiByPSIxNSIgZmlsbD0iI2MyNGEyZSIvPjxwYXRoIGQ9Ik0xNDQgMjQ4IGw2IDYgbDYgLTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVkNmI0OCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGVsbGlwc2UgY3g9IjE3NiIgY3k9IjI1MCIgcng9IjEzIiByeT0iMTciIGZpbGw9IiNmZmZkZjkiIHN0cm9rZT0iI2M5OTczZiIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjIwMiIgY3k9IjI1MiIgcng9IjEzIiByeT0iMTciIGZpbGw9IiNmZmZkZjkiIHN0cm9rZT0iI2M5OTczZiIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjIyOCIgY3k9IjI1MCIgcng9IjEzIiByeT0iMTciIGZpbGw9IiNmNmU3YzgiIHN0cm9rZT0iI2M5OTczZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxwYXRoIGQ9Ik0xMTIgMjYyIEwyODggMjYyIEwyNjQgMzMyIFEyMDAgMzQ2IDEzNiAzMzIgWiIgZmlsbD0iI2M5OTczZiIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiM4YTVhMjIiIHN0cm9rZS13aWR0aD0iMi41IiBvcGFjaXR5PSIuNyI+PHBhdGggZD0iTTExOCAyODAgUTIwMCAyOTAgMjgyIDI4MCIvPjxwYXRoIGQ9Ik0xMjQgMjk4IFEyMDAgMzA4IDI3NiAyOTgiLz48cGF0aCBkPSJNMTMwIDMxNiBRMjAwIDMyNiAyNzAgMzE2Ii8+PHBhdGggZD0iTTE0NiAyNjQgTDE1MiAzMzQiLz48cGF0aCBkPSJNMTc4IDI2NCBMMTgwIDM0MCIvPjxwYXRoIGQ9Ik0yMTAgMjY0IEwyMTAgMzQyIi8+PHBhdGggZD0iTTI0MiAyNjQgTDI0MCAzNDAiLz48cGF0aCBkPSJNMjcyIDI2NCBMMjU2IDMzNCIvPjwvZz4KPHJlY3QgeD0iMTAyIiB5PSIyNDYiIHdpZHRoPSIxOTYiIGhlaWdodD0iMjAiIHJ4PSIxMCIgZmlsbD0iI2E4NzAyZiIvPgo8cG9seWdvbiBwb2ludHM9IjMwLDMzNiA1NiwzMzYgNTYsMzcyIDMwLDM3MiA0MiwzNTQiIGZpbGw9IiM0YTU2MzgiLz48cG9seWdvbiBwb2ludHM9IjM3MCwzMzYgMzQ0LDMzNiAzNDQsMzcyIDM3MCwzNzIgMzU4LDM1NCIgZmlsbD0iIzRhNTYzOCIvPgo8cmVjdCB4PSI1MiIgeT0iMzI2IiB3aWR0aD0iMjk2IiBoZWlnaHQ9IjQ2IiBmaWxsPSIjNWQ2YjQ4Ii8+Cjx0ZXh0IHg9IjIwMCIgeT0iMzYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iRnJhdW5jZXMsIEdlb3JnaWEsIHNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjMwIiBsZXR0ZXItc3BhY2luZz0iNSIgZmlsbD0iI2ZmZmRmOSI+QU5BR0FUQTwvdGV4dD4KPC9zdmc+" alt="Logo Anagata Sembako Pilihan" class="logo-img">
+        <span class="logo-text"><span class="name">Anagata</span><span class="tag">Sembako Pilihan</span></span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="produk-anagata (4).html" class="nav-link active">Produk</a>
+        <a href="cara-order.html" class="nav-link">Cara Order</a>
+        <a href="kontak.html" class="nav-link">Kontak</a>
+        <a href="tentang (1).html" class="nav-link">Tentang</a>
+      </nav>
+      <div class="header-actions">
+        <a class="contact-pill" href="https://wa.me/6289665768200" target="_blank" rel="noopener"><span class="dot"></span><span>089665768200</span></a>
+        <button type="button" class="cart-btn" onclick="openCart()">🛍️ Keranjang <span class="cart-count" id="cartCount">0</span></button>
+      </div>
+    </div>
+  </header>
 <section class="hero hero-video" id="home">
   <div class="hero-bg">
     <video autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="vidio produk.mp4" type="video/mp4"></video>
@@ -824,11 +962,20 @@ body { padding-top: 94px; }
       <div class="produk-head reveal">
         <span class="section-label" style="justify-content:center;display:flex;">Katalog Lengkap</span>
         <h2 class="section-title">Semua <em>Produk</em> Anagata</h2>
-        <p class="section-sub" style="margin:0 auto;">49 produk pilihan dalam 10 kategori — beras, tepung, minyak, gula, garam, santan, mie instan, susu, snack, bumbu, dan kebutuhan rumah.</p>
+        <p class="section-sub" style="margin:0 auto;">48 produk pilihan dalam 10 kategori — beras, tepung, minyak, gula, garam, santan, mie instan, susu, snack, bumbu, dan kebutuhan rumah.</p>
+      </div>
+
+      <div class="produk-toolbar reveal">
+        <div class="produk-search">
+          <span class="ps-icon" aria-hidden="true">🔍</span>
+          <input type="search" id="produkSearch" placeholder="Cari beras, minyak, mie, snack, atau kebutuhan rumah..." aria-label="Cari produk">
+          <button type="button" class="ps-clear" id="produkSearchClear" aria-label="Hapus pencarian" hidden>&times;</button>
+        </div>
+        <div class="produk-result-pill" id="produkResultCount">Menampilkan 48 produk</div>
       </div>
 
       <div class="filter-bar reveal" role="group" aria-label="Filter kategori produk">
-        <button type="button" class="filter-btn active" data-filter="all">Semua <span class="count">49</span></button>
+        <button type="button" class="filter-btn active" data-filter="all">Semua <span class="count">48</span></button>
         <button type="button" class="filter-btn" data-filter="beras">🍚 Beras <span class="count">7</span></button>
         <button type="button" class="filter-btn" data-filter="tepung">🌾 Tepung <span class="count">5</span></button>
         <button type="button" class="filter-btn" data-filter="minyak">🫗 Minyak <span class="count">3</span></button>
@@ -1094,9 +1241,46 @@ body { padding-top: 94px; }
               <div class="price-row"><span class="product-price">Rp16.300</span><button type="button" class="add-btn" data-name="Wipol Lantai" data-price="16300" data-unit="1 pouch 800 ml"><span class="btn-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span><span class="btn-label">Tambah</span></button></div></div></div>
         </div>
       </div>
+
+      <div class="produk-empty" id="produkEmpty" hidden>
+        <div class="pe-icon">🧺</div>
+        <h4>Produk tidak ditemukan</h4>
+        <p>Coba kata kunci lain atau tampilkan kembali seluruh kategori sembako kami.</p>
+        <button type="button" class="btn-reset-filter" onclick="resetProdukFilter()">Tampilkan Semua Produk</button>
+      </div>
     </div>
   </section>
 </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+CjxkZWZzPjxjbGlwUGF0aCBpZD0iYyI+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMjAwIiByPSIxNjgiLz48L2NsaXBQYXRoPjwvZGVmcz4KPGNpcmNsZSBjeD0iMjAwIiBjeT0iMjAwIiByPSIxOTAiIGZpbGw9IiNiODVjMzgiLz4KPGNpcmNsZSBjeD0iMjAwIiBjeT0iMjAwIiByPSIxNzkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U2Yzg4NyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSIyIDkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSIyMDAiIGN5PSIyMDAiIHI9IjE2OCIgZmlsbD0iI2Y3ZjFlOCIvPgo8ZyBjbGlwLXBhdGg9InVybCgjYykiPgo8Y2lyY2xlIGN4PSIyMDAiIGN5PSIyNDAiIHI9IjEzMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTZjODg3IiBzdHJva2Utb3BhY2l0eT0iLjU1IiBzdHJva2Utd2lkdGg9IjI2MCIgc3Ryb2tlLWRhc2hhcnJheT0iMzQgMzQiLz4KPGNpcmNsZSBjeD0iMjAwIiBjeT0iMjQwIiByPSI5NiIgZmlsbD0iI2YzZDlhMCIvPgo8L2c+CjxyZWN0IHg9IjExNiIgeT0iMTk2IiB3aWR0aD0iMzgiIGhlaWdodD0iNTIiIHJ4PSI2IiBmaWxsPSIjYzk5NzNmIi8+PHJlY3QgeD0iMTI3IiB5PSIxNzAiIHdpZHRoPSIxNiIgaGVpZ2h0PSIzMCIgcng9IjMiIGZpbGw9IiNjOTk3M2YiLz48cmVjdCB4PSIxMjUiIHk9IjE2MiIgd2lkdGg9IjIwIiBoZWlnaHQ9IjEwIiByeD0iMyIgZmlsbD0iIzlkNGEyYiIvPjxyZWN0IHg9IjEyMCIgeT0iMjEyIiB3aWR0aD0iMzAiIGhlaWdodD0iMjIiIHJ4PSIzIiBmaWxsPSIjZmZmZGY5Ii8+CjxwYXRoIGQ9Ik0yNTAgMjUwIEwyNDYgMTkwIFEyNjIgMTc2IDI5NiAxOTAgTDMwMCAyNTAgWiIgZmlsbD0iI2VmZTZkOCIgc3Ryb2tlPSIjMjQxZjFhIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxwYXRoIGQ9Ik0yNTIgMTkyIFEyNzIgMjA0IDI5NCAxOTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI0MWYxYSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48Y2lyY2xlIGN4PSIyNzMiIGN5PSIyMjQiIHI9IjE0IiBmaWxsPSIjNzc4NTVmIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5OTczZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0yMDAgMjUwIEMxOTYgMjEwIDE4NiAxNzggMTY4IDE0MCIvPjxwYXRoIGQ9Ik0yMDAgMjUwIEMyMDAgMjA1IDIwMCAxNjUgMjAwIDExMiIvPjxwYXRoIGQ9Ik0yMDAgMjUwIEMyMDQgMjEwIDIxNCAxNzggMjMyIDE0MCIvPjwvZz4KPGcgZmlsbD0iI2U2Yzg4NyIgc3Ryb2tlPSIjYzk5NzNmIiBzdHJva2Utd2lkdGg9IjIiPjxlbGxpcHNlIGN4PSIyMDAiIGN5PSIxMTIiIHJ4PSI1IiByeT0iMTAiLz48ZWxsaXBzZSBjeD0iMTkyIiBjeT0iMTMwIiByeD0iNSIgcnk9IjEwIiB0cmFuc2Zvcm09InJvdGF0ZSgtMTggMTkyIDEzMCkiLz48ZWxsaXBzZSBjeD0iMjA4IiBjeT0iMTMwIiByeD0iNSIgcnk9IjEwIiB0cmFuc2Zvcm09InJvdGF0ZSgxOCAyMDggMTMwKSIvPjxlbGxpcHNlIGN4PSIxOTMiIGN5PSIxNTIiIHJ4PSI1IiByeT0iMTAiIHRyYW5zZm9ybT0icm90YXRlKC0xOCAxOTMgMTUyKSIvPjxlbGxpcHNlIGN4PSIyMDciIGN5PSIxNTIiIHJ4PSI1IiByeT0iMTAiIHRyYW5zZm9ybT0icm90YXRlKDE4IDIwNyAxNTIpIi8+PGVsbGlwc2UgY3g9IjE2OCIgY3k9IjE0MCIgcng9IjUiIHJ5PSIxMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTM1IDE2OCAxNDApIi8+PGVsbGlwc2UgY3g9IjE3NiIgY3k9IjE1OCIgcng9IjUiIHJ5PSIxMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTMwIDE3NiAxNTgpIi8+PGVsbGlwc2UgY3g9IjIzMiIgY3k9IjE0MCIgcng9IjUiIHJ5PSIxMCIgdHJhbnNmb3JtPSJyb3RhdGUoMzUgMjMyIDE0MCkiLz48ZWxsaXBzZSBjeD0iMjI0IiBjeT0iMTU4IiByeD0iNSIgcnk9IjEwIiB0cmFuc2Zvcm09InJvdGF0ZSgzMCAyMjQgMTU4KSIvPjwvZz4KPGVsbGlwc2UgY3g9IjIzNiIgY3k9IjI1NiIgcng9IjI2IiByeT0iMTQiIGZpbGw9IiM3Nzg1NWYiIHRyYW5zZm9ybT0icm90YXRlKC0yMCAyMzYgMjU2KSIvPjxlbGxpcHNlIGN4PSIxNjYiIGN5PSIyNTgiIHJ4PSIyNCIgcnk9IjEzIiBmaWxsPSIjNWQ2YjQ4IiB0cmFuc2Zvcm09InJvdGF0ZSgxOCAxNjYgMjU4KSIvPgo8Y2lyY2xlIGN4PSIxNTAiIGN5PSIyNjIiIHI9IjE3IiBmaWxsPSIjYzI0YTJlIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjY0IiByPSIxNSIgZmlsbD0iI2MyNGEyZSIvPjxwYXRoIGQ9Ik0xNDQgMjQ4IGw2IDYgbDYgLTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVkNmI0OCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGVsbGlwc2UgY3g9IjE3NiIgY3k9IjI1MCIgcng9IjEzIiByeT0iMTciIGZpbGw9IiNmZmZkZjkiIHN0cm9rZT0iI2M5OTczZiIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjIwMiIgY3k9IjI1MiIgcng9IjEzIiByeT0iMTciIGZpbGw9IiNmZmZkZjkiIHN0cm9rZT0iI2M5OTczZiIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjIyOCIgY3k9IjI1MCIgcng9IjEzIiByeT0iMTciIGZpbGw9IiNmNmU3YzgiIHN0cm9rZT0iI2M5OTczZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxwYXRoIGQ9Ik0xMTIgMjYyIEwyODggMjYyIEwyNjQgMzMyIFEyMDAgMzQ2IDEzNiAzMzIgWiIgZmlsbD0iI2M5OTczZiIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiM4YTVhMjIiIHN0cm9rZS13aWR0aD0iMi41IiBvcGFjaXR5PSIuNyI+PHBhdGggZD0iTTExOCAyODAgUTIwMCAyOTAgMjgyIDI4MCIvPjxwYXRoIGQ9Ik0xMjQgMjk4IFEyMDAgMzA4IDI3NiAyOTgiLz48cGF0aCBkPSJNMTMwIDMxNiBRMjAwIDMyNiAyNzAgMzE2Ii8+PHBhdGggZD0iTTE0NiAyNjQgTDE1MiAzMzQiLz48cGF0aCBkPSJNMTc4IDI2NCBMMTgwIDM0MCIvPjxwYXRoIGQ9Ik0yMTAgMjY0IEwyMTAgMzQyIi8+PHBhdGggZD0iTTI0MiAyNjQgTDI0MCAzNDAiLz48cGF0aCBkPSJNMjcyIDI2NCBMMjU2IDMzNCIvPjwvZz4KPHJlY3QgeD0iMTAyIiB5PSIyNDYiIHdpZHRoPSIxOTYiIGhlaWdodD0iMjAiIHJ4PSIxMCIgZmlsbD0iI2E4NzAyZiIvPgo8cG9seWdvbiBwb2ludHM9IjMwLDMzNiA1NiwzMzYgNTYsMzcyIDMwLDM3MiA0MiwzNTQiIGZpbGw9IiM0YTU2MzgiLz48cG9seWdvbiBwb2ludHM9IjM3MCwzMzYgMzQ0LDMzNiAzNDQsMzcyIDM3MCwzNzIgMzU4LDM1NCIgZmlsbD0iIzRhNTYzOCIvPgo8cmVjdCB4PSI1MiIgeT0iMzI2IiB3aWR0aD0iMjk2IiBoZWlnaHQ9IjQ2IiBmaWxsPSIjNWQ2YjQ4Ii8+Cjx0ZXh0IHg9IjIwMCIgeT0iMzYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iRnJhdW5jZXMsIEdlb3JnaWEsIHNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjMwIiBsZXR0ZXItc3BhY2luZz0iNSIgZmlsbD0iI2ZmZmRmOSI+QU5BR0FUQTwvdGV4dD4KPC9zdmc+" alt="Logo Anagata" class="logo-img">
+          <span class="logo-text"><span class="name">Anagata</span><span class="tag">Sembako Pilihan</span></span></a>
+          <p>Toko sembako online terpercaya sejak 2019. Menghadirkan beras, tepung, minyak, gula, dan bumbu dapur pilihan — langsung dari sumbernya, untuk keluarga Indonesia.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Kontak</h5>
+          <p>WhatsApp / Telepon</p>
+          <a class="wa-link" href="https://wa.me/6289665768200" target="_blank" rel="noopener">089665768200</a>
+          <a href="tel:089665768200">Telepon langsung</a>
+          <p style="margin-top:10px;color:#8a8078;font-size:.78rem;">Buka setiap hari<br>07.00 – 20.00 WIB</p>
+        </div>
+        <div class="footer-col">
+          <h5>Navigasi</h5>
+          <a href="index.html">Home</a>
+          <a href="produk-anagata (4).html">Produk</a>
+          <a href="cara-order.html">Cara Order</a>
+          <a href="kontak.html">Kontak</a>
+          <a href="tentang (1).html">Tentang</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2024 Anagata &mdash; Harga dapat berubah sewaktu-waktu.</span>
+        <span class="made">dibuat dengan hangat ♡</span>
+      </div>
+    </div>
+  </footer>
 <!-- MODAL KERANJANG -->
   <div class="cart-overlay" id="cartOverlay">
     <div class="cart-modal" role="dialog" aria-modal="true" aria-label="Keranjang belanja">
@@ -1217,17 +1401,160 @@ function checkoutWA() {
   if (!win) window.location.href = url;
 }
 
-/* Filter kategori produk */
+const header = document.getElementById("siteHeader");
+if (header){
+  window.addEventListener("scroll", () => {
+    header.classList.toggle("scrolled", window.scrollY > 20);
+  }, { passive: true });
+}
+
+const LOCAL_PHOTOS = {
+  "Beras Premium": "beras premium .JPG",
+  "Beras Medium": "beras medium.jpg",
+  "Beras Ramos": "beras ramos.JPG",
+  "Beras Pandan Wangi": "beras pandan wangi .JPG",
+  "Beras Merah": "beras merah.JPG",
+  "Beras Ketan Putih": "beras ketan putih .JPG",
+  "Beras Ketan Hitam": "beras ketan hitam .JPG",
+  "Tepung Terigu": "tepung terigu .JPG",
+  "Tepung Tapioka": "tepung tapioka.JPG",
+  "Tepung Beras": "tepung beras .JPG",
+  "Tepung Maizena": "tepung maizena .JPG",
+  "Tepung Panir": "tepung panir .JPG",
+  "Minyak Goreng Curah": "minyak curah .JPG",
+  "Minyak Goreng Kemasan 1L": "minyak satu liter.JPG",
+  "Minyak Goreng Kemasan 2L": "minyak 2 liter.JPG",
+  "Gula Pasir": "gula pasir .JPG",
+  "Gula Merah": "gula merah .JPG",
+  "Gula Aren": "gula aren.JPG",
+  "Garam Halus": "garam halus.JPG",
+  "Garam Kasar": "garam kasar .JPG",
+  "Santan Instan": "santan .JPG",
+  "Indomie Goreng": "indomie goreng .JPG",
+  "Indomie Aceh": "indomie aceh.JPG",
+  "Indomie Soto": "indomie soto.JPG",
+  "Indomie Ayam Bawang": "indomie ayam bawang.JPG",
+  "Indomie Nyemek Jogja": "indomie nyemek jogja .JPG",
+  "Indomie Seblak": "indomie seblak .JPG",
+  "Mie KSC": "mie ksc .JPG",
+  "Susu Cokelat": "susu cokelat.JPG",
+  "Susu Putih": "susu putih.JPG",
+  "Snack Happy Tos": "snack happy tos.JPG",
+  "Snack Beng Beng": "snack beng beng .JPG",
+  "Snack Chocolatos": "snack chocolatos .JPG",
+  "Snack Goodtime": "snack goodtime .JPG",
+  "Snack Kalpa": "snack kalpa.JPG",
+  "Snack Kit Kat": "snack kit kat.JPG",
+  "Snack Oreo": "snack oreo .JPG",
+  "Snack Sarigandum": "snack sarigandum .JPG",
+  "Snack Superstar": "snack superstar.JPG",
+  "Masako Penyedap": "masako penyedap.JPG",
+  "Royco Penyedap": "royco penyedap .JPG",
+  "Saus Tiram": "saus tiram .JPG",
+  "Molto Pewangi": "molto pewangi .JPG",
+  "Pasta Gigi": "pasta gigi .JPG",
+  "Pembalut": "pembalut .JPG",
+  "Sabun Rinso": "sabun rinso .JPG",
+  "Shampoo": "shampoo .JPG",
+  "Wipol Lantai": "wipol lantai .JPG"
+};
+
+function applyLocalCatalogPhotos(){
+  document.querySelectorAll(".product-card").forEach(card => {
+    const btn = card.querySelector(".add-btn");
+    const img = card.querySelector(".product-image img");
+    if (!btn || !img) return;
+    const localFile = LOCAL_PHOTOS[btn.dataset.name];
+    if (!localFile) return;
+    const fallbackSrc = img.getAttribute("src");
+    const localSrc = encodeURI("foto dan vidio/foto produk/" + localFile);
+    if (fallbackSrc === localSrc) return;
+    const prevOnerror = img.onerror;
+    img.onerror = function(){
+      img.onerror = prevOnerror || null;
+      if (fallbackSrc && img.getAttribute("src") !== fallbackSrc) {
+        img.src = fallbackSrc;
+      }
+    };
+    img.src = localSrc;
+  });
+}
+
+/* Filter & pencarian kategori produk */
 const filterBtns = document.querySelectorAll(".filter-btn");
 const categoryGroups = document.querySelectorAll(".category-group");
+const produkSearchInput = document.getElementById("produkSearch");
+const produkSearchClear = document.getElementById("produkSearchClear");
+const produkResultCount = document.getElementById("produkResultCount");
+const produkEmpty = document.getElementById("produkEmpty");
+let activeProdukFilter = "all";
+
+function applyProdukFilter(){
+  const query = (produkSearchInput ? produkSearchInput.value : "").trim().toLowerCase();
+  if (produkSearchClear) produkSearchClear.hidden = !query;
+
+  let totalVisible = 0;
+  let totalAll = 0;
+  categoryGroups.forEach(group => {
+    const catMatch = activeProdukFilter === "all" || group.dataset.category === activeProdukFilter;
+    const cards = group.querySelectorAll(".product-card");
+    totalAll += cards.length;
+    let groupVisible = 0;
+
+    cards.forEach(card => {
+      const name = (card.querySelector(".product-name")?.textContent || "").toLowerCase();
+      const unit = (card.querySelector(".product-unit")?.textContent || "").toLowerCase();
+      const textMatch = !query || name.includes(query) || unit.includes(query);
+      const showCard = catMatch && textMatch;
+      card.classList.toggle("hidden", !showCard);
+      if (showCard) groupVisible += 1;
+    });
+
+    group.classList.toggle("hidden", groupVisible === 0);
+    const badge = group.querySelector(".category-badge");
+    if (badge){
+      badge.textContent = query && groupVisible !== cards.length
+        ? `${groupVisible} dari ${cards.length} Produk`
+        : `${cards.length} Produk`;
+    }
+    totalVisible += groupVisible;
+  });
+
+  if (produkResultCount){
+    produkResultCount.textContent = (activeProdukFilter === "all" && !query)
+      ? `Menampilkan ${totalAll} produk`
+      : `Menampilkan ${totalVisible} dari ${totalAll} produk`;
+  }
+  if (produkEmpty) produkEmpty.hidden = totalVisible > 0;
+}
+
+function resetProdukFilter(){
+  activeProdukFilter = "all";
+  filterBtns.forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+  if (produkSearchInput) produkSearchInput.value = "";
+  applyProdukFilter();
+}
+
 filterBtns.forEach(btn => btn.addEventListener("click", () => {
-  const filter = btn.dataset.filter;
+  activeProdukFilter = btn.dataset.filter;
   filterBtns.forEach(item => item.classList.remove("active"));
   btn.classList.add("active");
-  categoryGroups.forEach(group => {
-    group.classList.toggle("hidden", filter !== "all" && group.dataset.category !== filter);
-  });
+  applyProdukFilter();
 }));
+
+if (produkSearchInput){
+  produkSearchInput.addEventListener("input", applyProdukFilter);
+}
+if (produkSearchClear){
+  produkSearchClear.addEventListener("click", () => {
+    produkSearchInput.value = "";
+    applyProdukFilter();
+    produkSearchInput.focus();
+  });
+}
+
+applyLocalCatalogPhotos();
+applyProdukFilter();
 
 /* Animasi saat bagian produk terlihat */
 const revealObserver = new IntersectionObserver(entries => {

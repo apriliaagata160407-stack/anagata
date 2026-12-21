@@ -154,12 +154,7 @@
       radial-gradient(52% 72% at 80% 95%, rgba(78,124,89,.24), transparent 60%),
       radial-gradient(45% 65% at 45% 5%, rgba(223,154,38,.18), transparent 60%);
   }
-  .hero-layout{
-    position:relative;z-index:2;width:100%;
-    padding:56px 54px;
-    display:grid;grid-template-columns:1.15fr .85fr;gap:42px;align-items:center;
-  }
-  .hero-inner{position:relative;z-index:2;max-width:640px;}
+  .hero-inner{position:relative;z-index:2;padding:64px 56px;max-width:680px;}
   .hero .eyebrow-light{
     display:inline-flex;align-items:center;gap:10px;
     font-size:.7rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;
@@ -211,58 +206,6 @@
     border:1.5px solid rgba(201,79,40,.28);box-shadow:var(--shadow-sm);
   }
   .btn-ghost:hover{background:#fff;border-color:var(--terracotta);color:var(--terracotta);transform:translateY(-3px);}
-
-  /* HERO VISUAL SHOWCASE */
-  .hero-showcase{position:relative;display:flex;flex-direction:column;gap:14px;}
-  .showcase-main{
-    position:relative;border-radius:26px;overflow:hidden;
-    aspect-ratio:4/3;background:linear-gradient(135deg,#f6e2c6,#e4d5ba);
-    border:3px solid rgba(255,253,249,.9);
-    box-shadow:0 24px 54px rgba(56,32,16,.24);
-  }
-  .showcase-main img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease;}
-  .showcase-main:hover img{transform:scale(1.05);}
-  .showcase-main::after{
-    content:"";position:absolute;inset:0;
-    background:linear-gradient(180deg, rgba(35,25,20,.05) 35%, rgba(35,25,20,.72) 100%);
-  }
-  .showcase-tag{
-    position:absolute;top:14px;left:14px;z-index:2;
-    background:rgba(255,253,249,.92);backdrop-filter:blur(10px);
-    color:var(--terracotta-dark);font-size:.72rem;font-weight:800;
-    padding:7px 13px;border-radius:999px;
-    border:1px solid rgba(223,154,38,.4);box-shadow:var(--shadow-sm);
-  }
-  .showcase-caption{
-    position:absolute;left:18px;right:18px;bottom:16px;z-index:2;
-    display:flex;align-items:flex-end;justify-content:space-between;gap:12px;color:#fff;
-  }
-  .showcase-caption strong{font-family:'Fraunces',serif;font-size:1.18rem;font-weight:600;display:block;line-height:1.2;}
-  .showcase-caption span{font-size:.76rem;color:rgba(255,248,238,.88);}
-  .showcase-rating{
-    background:linear-gradient(135deg,var(--gold),var(--gold-light));
-    color:var(--ink);font-size:.74rem;font-weight:800;
-    padding:6px 12px;border-radius:12px;white-space:nowrap;flex-shrink:0;
-    box-shadow:0 6px 16px rgba(0,0,0,.22);
-  }
-  .showcase-mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-  .mini-pantry-card{
-    display:flex;align-items:center;gap:11px;
-    padding:10px 12px;border-radius:18px;
-    background:rgba(255,253,249,.92);backdrop-filter:blur(12px);
-    border:1px solid rgba(223,154,38,.32);
-    box-shadow:0 12px 26px rgba(68,45,24,.12);
-    text-decoration:none;color:var(--ink);transition:all .25s ease;
-  }
-  .mini-pantry-card:hover{transform:translateY(-3px);border-color:var(--terracotta);box-shadow:0 16px 32px rgba(201,79,40,.18);}
-  .mini-pantry-thumb{
-    width:48px;height:48px;border-radius:12px;overflow:hidden;flex-shrink:0;
-    background:var(--cream-2);border:1px solid var(--line);display:grid;place-items:center;font-size:1.3rem;
-  }
-  .mini-pantry-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
-  .mini-pantry-info{min-width:0;}
-  .mini-pantry-info strong{display:block;font-size:.82rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .mini-pantry-info span{display:block;font-size:.72rem;font-weight:700;color:var(--terracotta);}
 
   /* SECTION */
   .section{padding:72px 0;position:relative;scroll-margin-top:90px;}
@@ -614,7 +557,7 @@
     .header-inner{justify-content:center;}
     nav.main-nav{order:3;width:100%;justify-content:center;}
     .hero{margin:16px 16px 0;border-radius:26px;}
-    .hero-layout{grid-template-columns:1fr;padding:42px 30px;gap:30px;}
+    .hero-inner{padding:48px 32px;}
     .hero.banner .hero-inner{padding:44px 30px;}
     .about-grid{grid-template-columns:1fr;gap:48px;}
     .about-img{aspect-ratio:16/10;max-width:540px;margin:0 auto;}
@@ -638,12 +581,11 @@
     nav.main-nav a{font-size:.76rem;padding:7px 10px;}
     .contact-pill{display:none;}
     .hero{margin:12px 12px 0;border-radius:22px;}
-    .hero-layout{padding:32px 20px;gap:24px;}
+    .hero-inner{padding:36px 22px;}
     .hero.banner{min-height:40vh;}
     .hero.banner .hero-inner{padding:36px 22px;}
     .hero-cta{flex-direction:column;}
     .btn-primary,.btn-ghost{width:100%;justify-content:center;}
-    .showcase-mini-grid{grid-template-columns:1fr;}
     .stats-grid{grid-template-columns:1fr 1fr;gap:16px;}
     .cart-modal{max-height:92vh;border-radius:20px;}
     .cart-header,.cart-body,.cart-footer{padding-left:18px;padding-right:18px;}
@@ -690,54 +632,18 @@
         <source src="foto dan vidio/index.vidio home.html.mp4" type="video/mp4">
       </video>
     </div>
-    <div class="hero-layout">
-      <div class="hero-inner">
-        <span class="eyebrow-light">✦ Sejak 2019 · Sembako Pilihan</span>
-        <h1>Dari dapur Anagata,<br><em>untuk keluarga Anda.</em></h1>
-        <p>Kami percaya bahwa masakan terbaik lahir dari bahan-bahan terbaik. Anagata menghadirkan beras, tepung, minyak, dan bumbu dapur pilihan — langsung dari sumbernya, dengan harga yang bersahabat.</p>
-        <div class="hero-chips">
-          <span class="hero-chip">🌾 48+ Produk Terpilih</span>
-          <span class="hero-chip">⚖️ Timbangan Jujur</span>
-          <span class="hero-chip">🛵 Antar Cepat</span>
-        </div>
-        <div class="hero-cta">
-          <a href="produk-anagata (4).html" class="btn-primary">🛍️ Lihat Katalog Produk</a>
-          <a href="#tentang-isi" class="btn-ghost">📖 Tentang Kami</a>
-        </div>
+    <div class="hero-inner">
+      <span class="eyebrow-light">✦ Sejak 2019 · Sembako Pilihan</span>
+      <h1>Dari dapur Anagata,<br><em>untuk keluarga Anda.</em></h1>
+      <p>Kami percaya bahwa masakan terbaik lahir dari bahan-bahan terbaik. Anagata menghadirkan beras, tepung, minyak, dan bumbu dapur pilihan — langsung dari sumbernya, dengan harga yang bersahabat.</p>
+      <div class="hero-chips">
+        <span class="hero-chip">🌾 48+ Produk Terpilih</span>
+        <span class="hero-chip">⚖️ Timbangan Jujur</span>
+        <span class="hero-chip">🛵 Antar Cepat</span>
       </div>
-
-      <div class="hero-showcase">
-        <div class="showcase-main">
-          <span class="showcase-tag">✨ Kualitas Segar Setiap Hari</span>
-          <img src="foto dan vidio/foto produk/beground home.avif" alt="Pilihan sembako segar Anagata">
-          <div class="showcase-caption">
-            <div>
-              <strong>Dapur Hangat &amp; Lengkap</strong>
-              <span>Beras, minyak, gula, hingga kebutuhan rumah tangga</span>
-            </div>
-            <span class="showcase-rating">★ 4.9 / 5</span>
-          </div>
-        </div>
-        <div class="showcase-mini-grid">
-          <a href="produk-anagata (4).html" class="mini-pantry-card">
-            <div class="mini-pantry-thumb">
-              <img src="foto dan vidio/foto produk/beras pandan wangi .JPG" alt="Beras Pandan Wangi">
-            </div>
-            <div class="mini-pantry-info">
-              <strong>Beras Pandan Wangi</strong>
-              <span>Rp18.000 · 1 kg</span>
-            </div>
-          </a>
-          <a href="produk-anagata (4).html" class="mini-pantry-card">
-            <div class="mini-pantry-thumb">
-              <img src="foto dan vidio/foto produk/gula aren.JPG" alt="Gula Aren Pilihan">
-            </div>
-            <div class="mini-pantry-info">
-              <strong>Gula Aren Pilihan</strong>
-              <span>Rp15.000 · 500 gr</span>
-            </div>
-          </a>
-        </div>
+      <div class="hero-cta">
+        <a href="produk-anagata (4).html" class="btn-primary">🛍️ Lihat Katalog Produk</a>
+        <a href="#tentang-isi" class="btn-ghost">📖 Tentang Kami</a>
       </div>
     </div>
   </section>

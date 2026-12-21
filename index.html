@@ -788,6 +788,53 @@
   .toast .tick{width:20px;height:20px;border-radius:50%;background:var(--sage);
     display:grid;place-items:center;font-size:.7rem;flex-shrink:0;}
 
+  /* BACKSOUND CONTROL */
+  .bgm-control{
+    position:fixed;right:22px;bottom:22px;z-index:950;
+    display:inline-flex;align-items:center;gap:10px;
+    background:rgba(255,252,247,.94);color:var(--ink);
+    border:1px solid var(--line);border-radius:999px;
+    padding:9px 15px 9px 11px;cursor:pointer;
+    font-family:inherit;font-size:.78rem;font-weight:700;
+    box-shadow:var(--shadow-md);backdrop-filter:blur(14px);
+    transition:all .25s ease;
+  }
+  .bgm-control:hover{
+    border-color:var(--terracotta);transform:translateY(-2px);
+    box-shadow:0 14px 32px rgba(184,92,56,.2);
+  }
+  .bgm-icon{
+    width:30px;height:30px;border-radius:50%;flex-shrink:0;
+    background:linear-gradient(135deg,var(--cream-2),#ecdcc7);
+    display:flex;align-items:center;justify-content:center;gap:2.5px;
+    border:1px solid rgba(200,82,43,.22);
+  }
+  .bgm-control.playing .bgm-icon{
+    background:linear-gradient(135deg,var(--terracotta),#d96b38);
+    border-color:transparent;
+  }
+  .bgm-bar{
+    width:2.5px;height:7px;border-radius:3px;background:var(--terracotta);
+    transition:height .25s ease;
+  }
+  .bgm-control.playing .bgm-bar{
+    background:#fff;animation:bgmWave 1.25s ease-in-out infinite;
+  }
+  .bgm-control.playing .bgm-bar:nth-child(2){animation-delay:.22s;}
+  .bgm-control.playing .bgm-bar:nth-child(3){animation-delay:.45s;}
+  .bgm-control.playing .bgm-bar:nth-child(4){animation-delay:.68s;}
+  @keyframes bgmWave{
+    0%,100%{height:6px;opacity:.75;}
+    50%{height:15px;opacity:1;}
+  }
+  .bgm-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;}
+  .bgm-title{font-size:.76rem;font-weight:800;color:var(--ink);}
+  .bgm-state{font-size:.66rem;font-weight:600;color:var(--ink-soft);}
+  @media (max-width:560px){
+    .bgm-control{right:14px;bottom:14px;padding:8px 12px 8px 9px;}
+    .bgm-title{font-size:.72rem;}
+  }
+
   /* FOOTER */
   footer.site-footer{
     background:linear-gradient(155deg,#211811 0%, #342116 55%, #1f2b1f 100%);
@@ -1324,6 +1371,20 @@
 
   <div class="toast" id="toast"><span class="tick">✓</span><span id="toastMsg">Ditambahkan</span></div>
 
+  <!-- TOMBOL BACKSOUND TENANG -->
+  <button type="button" class="bgm-control" id="bgmToggle" aria-pressed="false" aria-label="Putar atau jeda musik latar tenang">
+    <span class="bgm-icon" aria-hidden="true">
+      <span class="bgm-bar"></span>
+      <span class="bgm-bar"></span>
+      <span class="bgm-bar"></span>
+      <span class="bgm-bar"></span>
+    </span>
+    <span class="bgm-text">
+      <span class="bgm-title">Musik Tenang</span>
+      <span class="bgm-state" id="bgmState">Klik untuk putar</span>
+    </span>
+  </button>
+
 
   <!-- FOOTER -->
   <footer class="site-footer">
@@ -1534,6 +1595,260 @@ Mohon konfirmasi ketersediaan & ongkir. Terima kasih 🙏`;
       });
     }, { threshold: 0.05 });
     vids.forEach(v => io.observe(v));
+  })();
+</script>
+<script>
+  /* Backsound ambient tenang (Web Audio API — hangat, pelan, bebas putus) */
+  (function(){
+    const BGM_MUTE_KEY = "anagata_bgm_muted";
+    const toggleBtn = document.getElementById("bgmToggle");
+    const stateEl = document.getElementById("bgmState");
+    if (!toggleBtn) return;
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx){
+      toggleBtn.style.display = "none";
+      return;
+    }
+
+    let ctx = null;
+    let masterGain = null;
+    let padBus = null;
+    let pluckBus = null;
+    let chordTimer = null;
+    let noteTimer = null;
+    let isPlaying = false;
+    let chordIndex = 0;
+    let userMuted = false;
+    try { userMuted = localStorage.getItem(BGM_MUTE_KEY) === "1"; } catch(e){}
+
+    // Progresi akor hangat & menenangkan: Cmaj9 -> Am9 -> Fmaj9 -> G6
+    const CHORDS = [
+      { pad: [130.81, 196.00, 246.94, 293.66], scale: [329.63, 392.00, 440.00, 493.88, 587.33] },
+      { pad: [110.00, 164.81, 246.94, 261.63], scale: [261.63, 329.63, 392.00, 493.88, 523.25] },
+      { pad: [87.31,  130.81, 196.00, 220.00], scale: [261.63, 329.63, 392.00, 440.00, 523.25] },
+      { pad: [98.00,  146.83, 220.00, 246.94], scale: [293.66, 329.63, 392.00, 440.00, 587.33] }
+    ];
+
+    function updateUI(){
+      toggleBtn.classList.toggle("playing", isPlaying);
+      toggleBtn.setAttribute("aria-pressed", isPlaying ? "true" : "false");
+      if (stateEl){
+        stateEl.textContent = isPlaying ? "Sedang diputar · Jeda" : "Mati · Klik untuk putar";
+      }
+    }
+
+    function initAudioGraph(){
+      if (ctx) return;
+      ctx = new AudioCtx();
+
+      masterGain = ctx.createGain();
+      masterGain.gain.value = 0.0001;
+
+      const lowpass = ctx.createBiquadFilter();
+      lowpass.type = "lowpass";
+      lowpass.frequency.value = 1250;
+      lowpass.Q.value = 0.6;
+
+      // Delay hangat menyerupai gema ruangan lembut
+      const delayL = ctx.createDelay(1.5);
+      const delayR = ctx.createDelay(1.5);
+      delayL.delayTime.value = 0.42;
+      delayR.delayTime.value = 0.64;
+
+      const delayFilter = ctx.createBiquadFilter();
+      delayFilter.type = "lowpass";
+      delayFilter.frequency.value = 850;
+
+      const fbGain = ctx.createGain();
+      fbGain.gain.value = 0.28;
+
+      const wetGain = ctx.createGain();
+      wetGain.gain.value = 0.35;
+
+      padBus = ctx.createGain();
+      padBus.gain.value = 0.42;
+
+      pluckBus = ctx.createGain();
+      pluckBus.gain.value = 0.34;
+
+      padBus.connect(lowpass);
+      pluckBus.connect(lowpass);
+
+      lowpass.connect(masterGain);
+      lowpass.connect(delayL);
+      delayL.connect(delayFilter);
+      delayFilter.connect(wetGain);
+      delayFilter.connect(delayR);
+      delayR.connect(fbGain);
+      fbGain.connect(delayL);
+      wetGain.connect(masterGain);
+
+      masterGain.connect(ctx.destination);
+    }
+
+    function playWarmPad(){
+      if (!ctx || !isPlaying) return;
+      const now = ctx.currentTime;
+      const chord = CHORDS[chordIndex % CHORDS.length];
+      const dur = 8.4;
+
+      chord.pad.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = idx === 0 ? "sine" : "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+        osc.detune.setValueAtTime((idx % 2 === 0 ? -4 : 4), now);
+
+        const peak = idx === 0 ? 0.09 : 0.045;
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(peak, now + 2.4);
+        gain.gain.setValueAtTime(peak, now + 5.2);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+        osc.connect(gain);
+        gain.connect(padBus);
+        osc.start(now);
+        osc.stop(now + dur + 0.1);
+      });
+    }
+
+    function playSoftNote(){
+      if (!ctx || !isPlaying) return;
+      const now = ctx.currentTime;
+      const chord = CHORDS[chordIndex % CHORDS.length];
+      const freq = chord.scale[Math.floor(Math.random() * chord.scale.length)];
+
+      const osc = ctx.createOscillator();
+      const overtone = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      overtone.type = "sine";
+      overtone.frequency.setValueAtTime(freq * 2, now);
+
+      const overGain = ctx.createGain();
+      overGain.gain.value = 0.12;
+
+      const peak = 0.06 + Math.random() * 0.025;
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(peak, now + 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+
+      osc.connect(gain);
+      overtone.connect(overGain);
+      overGain.connect(gain);
+      gain.connect(pluckBus);
+
+      osc.start(now);
+      overtone.start(now);
+      osc.stop(now + 2.9);
+      overtone.stop(now + 2.9);
+    }
+
+    function scheduleLoop(){
+      clearInterval(chordTimer);
+      clearTimeout(noteTimer);
+      playWarmPad();
+      chordTimer = setInterval(() => {
+        chordIndex = (chordIndex + 1) % CHORDS.length;
+        playWarmPad();
+      }, 7800);
+
+      function nextPluck(){
+        if (!isPlaying) return;
+        playSoftNote();
+        noteTimer = setTimeout(nextPluck, 1500 + Math.random() * 1400);
+      }
+      noteTimer = setTimeout(nextPluck, 900);
+    }
+
+    function startBgm(fromUser){
+      initAudioGraph();
+      if (ctx.state === "suspended"){
+        ctx.resume().then(() => {
+          if (!isPlaying) activatePlayback();
+        }).catch(() => {});
+      } else {
+        activatePlayback();
+      }
+      if (fromUser){
+        userMuted = false;
+        try { localStorage.setItem(BGM_MUTE_KEY, "0"); } catch(e){}
+      }
+    }
+
+    function activatePlayback(){
+      if (!ctx) return;
+      isPlaying = true;
+      const now = ctx.currentTime;
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), now);
+      masterGain.gain.linearRampToValueAtTime(0.22, now + 1.8);
+      scheduleLoop();
+      updateUI();
+    }
+
+    function stopBgm(byUser){
+      isPlaying = false;
+      clearInterval(chordTimer);
+      clearTimeout(noteTimer);
+      if (ctx && masterGain){
+        const now = ctx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+        masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.6);
+      }
+      if (byUser){
+        userMuted = true;
+        try { localStorage.setItem(BGM_MUTE_KEY, "1"); } catch(e){}
+      }
+      updateUI();
+    }
+
+    toggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      document.removeEventListener("pointerdown", handleFirstGesture);
+      document.removeEventListener("keydown", handleFirstGesture);
+      if (isPlaying) stopBgm(true);
+      else startBgm(true);
+    });
+
+    // Autoplay saat interaksi pertama pengunjung jika browser memblokir autoplay awal
+    function handleFirstGesture(e){
+      if (e.target && e.target.closest && e.target.closest("#bgmToggle")) return;
+      document.removeEventListener("pointerdown", handleFirstGesture);
+      document.removeEventListener("keydown", handleFirstGesture);
+      if (!userMuted && !isPlaying){
+        startBgm(false);
+      }
+    }
+
+    updateUI();
+    if (!userMuted){
+      try {
+        initAudioGraph();
+        if (ctx.state === "running"){
+          activatePlayback();
+        } else {
+          ctx.resume().then(() => {
+            if (!userMuted && ctx.state === "running") activatePlayback();
+          }).catch(() => {});
+        }
+      } catch(e){}
+      document.addEventListener("pointerdown", handleFirstGesture, { passive: true });
+      document.addEventListener("keydown", handleFirstGesture, { passive: true });
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!ctx) return;
+      if (document.hidden && isPlaying){
+        ctx.suspend().catch(() => {});
+      } else if (!document.hidden && isPlaying){
+        ctx.resume().catch(() => {});
+      }
+    });
   })();
 </script>
 </body>

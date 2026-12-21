@@ -3,48 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anagata — Kontak</title>
+<title>Anagata — Kontak &amp; Komplain Pelanggan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --cream:#f7f1e8;--cream-2:#efe6d8;--ink:#241f1a;--ink-soft:#6b6058;
-    --terracotta:#b85c38;--terracotta-dark:#9d4a2b;--sage:#77855f;--sage-dark:#5d6b48;
-    --gold:#c9973f;--gold-light:#e6c887;--white:#fffdf9;--line:#e3d8c7;
-    --shadow-sm:0 2px 12px rgba(60,45,30,.07);
-    --shadow-md:0 14px 40px rgba(60,45,30,.12);
-    --shadow-lg:0 30px 70px rgba(60,45,30,.20);
+    --cream:#fbf6ee;--cream-2:#f4eadc;--ink:#2a1f1a;--ink-soft:#6d5d53;
+    --terracotta:#c8522b;--terracotta-dark:#a53d1c;--sage:#5b7a53;--sage-dark:#435e3c;
+    --gold:#d89b32;--gold-light:#f2cf7e;--white:#fffcf7;--line:#eadcc8;
+    --shadow-sm:0 4px 16px rgba(105,64,34,.08);
+    --shadow-md:0 16px 44px rgba(105,64,34,.13);
+    --shadow-lg:0 30px 70px rgba(80,45,20,.20);
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
     font-family:'Plus Jakarta Sans',system-ui,sans-serif;
-    background:var(--cream);color:var(--ink);
-    min-height:100vh;line-height:1.6;
+    background:
+      radial-gradient(60% 45% at 10% 0%, rgba(216,155,50,.11), transparent 65%),
+      radial-gradient(50% 40% at 95% 15%, rgba(200,82,43,.09), transparent 65%),
+      var(--cream);
+    color:var(--ink);
+    min-height:100vh;line-height:1.65;
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;padding-top:78px;
   }
   .container{max-width:1180px;margin:0 auto;padding:0 26px;position:relative;z-index:1;}
 
+  /* HEADER */
   header.site-header{
     position:fixed;top:0;left:0;right:0;z-index:100;
-    background:rgba(247,241,232,.92);
+    background:rgba(251,246,238,.90);
     backdrop-filter:blur(20px) saturate(1.3);
     border-bottom:1px solid var(--line);
+    transition:all .3s ease;
   }
+  header.site-header.scrolled{box-shadow:var(--shadow-sm);background:rgba(251,246,238,.97);}
   .header-inner{
-    max-width:1180px;margin:0 auto;padding:14px 26px;
+    max-width:1180px;margin:0 auto;padding:12px 26px;
     display:flex;align-items:center;justify-content:space-between;
     gap:20px;flex-wrap:wrap;
   }
   .logo{display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--ink);flex-shrink:0;}
-  .logo-mark{
-    width:46px;height:46px;border-radius:14px;
-    background:linear-gradient(150deg,var(--terracotta),var(--gold));
-    display:grid;place-items:center;
-    font-family:'Fraunces',serif;font-weight:700;font-size:1.35rem;
-    color:#fff;transform:rotate(-5deg);
+  .logo-img{
+    width:50px;height:50px;border-radius:14px;object-fit:cover;display:block;
+    box-shadow:0 6px 18px rgba(184,92,56,.26);
+    border:1.5px solid rgba(201,151,63,.35);
   }
   .logo-text{display:flex;flex-direction:column;line-height:1;}
   .logo-text .name{font-family:'Fraunces',serif;font-size:1.55rem;font-weight:700;letter-spacing:-.03em;color:var(--ink);}
@@ -55,16 +60,20 @@
     color:var(--ink-soft);text-decoration:none;font-size:.84rem;font-weight:600;
     padding:9px 15px;border-radius:10px;transition:all .22s;white-space:nowrap;
   }
-  nav.main-nav a:hover{color:var(--terracotta);background:rgba(184,92,56,.08);}
-  nav.main-nav a.active{color:#fff;background:var(--terracotta);box-shadow:0 6px 18px rgba(184,92,56,.3);}
+  nav.main-nav a:hover{color:var(--terracotta);background:rgba(200,82,43,.10);}
+  nav.main-nav a.active{
+    color:#fff;background:linear-gradient(135deg,var(--terracotta),#d96b38);
+    box-shadow:0 6px 18px rgba(200,82,43,.32);
+  }
 
   .header-actions{display:flex;align-items:center;gap:12px;}
   .contact-pill{
     display:flex;align-items:center;gap:9px;font-size:.8rem;font-weight:700;color:var(--ink);
     background:var(--white);padding:10px 17px;border-radius:30px;border:1px solid var(--line);
-    white-space:nowrap;text-decoration:none;box-shadow:var(--shadow-sm);
+    white-space:nowrap;text-decoration:none;box-shadow:var(--shadow-sm);transition:.25s;
   }
-  .contact-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--sage);}
+  .contact-pill:hover{border-color:var(--sage);transform:translateY(-1px);}
+  .contact-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 3px rgba(91,122,83,.22);}
   .cart-btn{
     position:relative;border:none;cursor:pointer;
     background:var(--ink);color:var(--cream);
@@ -72,21 +81,77 @@
     padding:11px 18px;border-radius:30px;
     display:flex;align-items:center;gap:8px;transition:.25s;
   }
-  .cart-btn:hover{background:var(--terracotta);}
+  .cart-btn:hover{background:var(--terracotta);transform:translateY(-1px);box-shadow:0 8px 22px rgba(200,82,43,.34);}
   .cart-count{
     position:absolute;top:-6px;right:-6px;background:var(--gold);color:var(--ink);
     font-size:.66rem;font-weight:800;min-width:21px;height:21px;border-radius:50%;
     display:flex;align-items:center;justify-content:center;border:2px solid var(--cream);
   }
 
-  .page-top-bar{padding:24px 0 10px;}
+  /* HERO BANNER VIDEO */
+  .hero{
+    position:relative;min-height:46vh;
+    display:flex;align-items:center;
+    margin:18px 26px 6px;border-radius:32px;overflow:hidden;
+    box-shadow:var(--shadow-lg);border:1px solid rgba(201,151,63,.25);
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background:linear-gradient(135deg,var(--cream-2),#e9dcc9);
+  }
+  .hero-bg .bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45;pointer-events:none;}
+  .hero-bg::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(105deg,
+      rgba(255,248,238,.86) 0%,
+      rgba(252,238,219,.68) 54%,
+      rgba(245,224,196,.42) 100%),
+      radial-gradient(65% 85% at 96% 10%, rgba(232,122,77,.20), transparent 60%);
+  }
+  .hero-inner{position:relative;z-index:2;max-width:700px;padding:56px 56px;}
+  .eyebrow-light{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:.7rem;font-weight:800;letter-spacing:.26em;text-transform:uppercase;
+    color:var(--terracotta-dark);background:rgba(255,252,247,.94);
+    border:1px solid rgba(200,82,43,.28);padding:8px 16px;border-radius:30px;margin-bottom:20px;
+  }
+  .hero h1.banner-title{
+    font-family:'Fraunces',serif;font-size:clamp(2rem,4.6vw,3.2rem);
+    font-weight:400;line-height:1.08;letter-spacing:-.035em;color:var(--ink);margin-bottom:16px;
+  }
+  .hero h1.banner-title em{
+    font-style:italic;font-weight:400;display:block;
+    background:linear-gradient(120deg,var(--terracotta-dark),var(--terracotta),var(--gold));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{font-size:1rem;color:var(--ink);font-weight:500;max-width:520px;margin-bottom:28px;line-height:1.75;}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;}
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:10px;
+    background:linear-gradient(135deg,var(--terracotta),#d96b38);color:#fff;
+    font-family:inherit;font-weight:700;font-size:.9rem;
+    padding:14px 28px;border-radius:14px;text-decoration:none;
+    box-shadow:0 12px 30px rgba(200,82,43,.34);transition:all .25s;
+  }
+  .btn-primary:hover{background:linear-gradient(135deg,var(--terracotta-dark),var(--terracotta));transform:translateY(-2px);}
+  .btn-ghost{
+    display:inline-flex;align-items:center;gap:9px;
+    background:var(--white);color:var(--ink);
+    font-family:inherit;font-weight:700;font-size:.9rem;
+    padding:14px 24px;border-radius:14px;text-decoration:none;
+    border:1.5px solid rgba(42,31,26,.18);transition:all .25s;
+  }
+  .btn-ghost:hover{border-color:var(--terracotta);color:var(--terracotta);transform:translateY(-2px);}
+
+  /* BREADCRUMB & SECTION */
+  .page-top-bar{padding:26px 0 8px;}
   .breadcrumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.82rem;color:var(--ink-soft);font-weight:600;}
   .breadcrumb a{color:var(--terracotta);text-decoration:none;font-weight:700;}
   .breadcrumb a:hover{text-decoration:underline;}
   .breadcrumb .sep{opacity:.45;}
   .breadcrumb .current{color:var(--ink);font-weight:700;}
 
-  .section{padding:18px 0 58px;}
+  .section{padding:28px 0 64px;}
   .section-label{
     display:inline-flex;align-items:center;gap:10px;
     font-size:.7rem;font-weight:800;letter-spacing:.24em;
@@ -94,50 +159,102 @@
   }
   .section-label::before{content:"";width:32px;height:1px;background:var(--terracotta);}
   .section-title{
-    font-family:'Fraunces',serif;font-size:clamp(1.75rem,3.8vw,2.6rem);
+    font-family:'Fraunces',serif;font-size:clamp(1.8rem,4vw,2.7rem);
     font-weight:400;line-height:1.12;letter-spacing:-.03em;color:var(--ink);margin-bottom:12px;
   }
   .section-title em{font-style:italic;color:var(--terracotta);font-weight:300;}
-  .section-sub{font-size:.96rem;color:var(--ink-soft);max-width:600px;margin-bottom:34px;}
+  .section-sub{font-size:.96rem;color:var(--ink-soft);max-width:600px;margin:0 auto;}
 
-  .contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:start;}
-  .info-card, .form-card{
-    background:var(--white);border:1px solid var(--line);border-radius:24px;
-    padding:30px;box-shadow:var(--shadow-sm);
+  #kontak-isi{scroll-margin-top:96px;}
+  .kontak-grid{
+    display:grid;grid-template-columns:1.05fr 1fr;gap:30px;
+    align-items:start;margin-top:36px;
   }
-  .info-card h2, .form-card h2{font-family:'Fraunces',serif;font-size:1.45rem;font-weight:600;color:var(--ink);margin-bottom:14px;}
-  .info-card p{font-size:.9rem;color:var(--ink-soft);margin-bottom:20px;}
-  .wa-big-btn{
+  .kontak-col-right{display:flex;flex-direction:column;gap:24px;}
+
+  .kontak-card, .form-card{
+    background:var(--white);border:1px solid var(--line);border-radius:26px;
+    padding:32px;box-shadow:var(--shadow-sm);
+  }
+  .kontak-card h3, .form-card h3{
+    font-family:'Fraunces',serif;font-size:1.45rem;font-weight:600;
+    color:var(--ink);margin-bottom:18px;
+  }
+  .kontak-item{
+    display:flex;align-items:flex-start;gap:15px;
+    padding:16px 0;border-bottom:1px dashed var(--line);
+  }
+  .kontak-item:last-child{border-bottom:none;padding-bottom:0;}
+  .kontak-icon{
+    width:46px;height:46px;border-radius:14px;flex-shrink:0;
+    background:rgba(200,82,43,.10);
+    display:grid;place-items:center;font-size:1.25rem;
+  }
+  .kontak-item h4{font-size:.82rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:3px;}
+  .kontak-item a, .kontak-item p{font-size:.96rem;font-weight:700;color:var(--ink);text-decoration:none;}
+  .kontak-item a:hover{color:var(--terracotta);}
+  .kontak-item .sub{font-size:.8rem;color:var(--ink-soft);margin-top:2px;}
+
+  .btn-complaint{
+    margin-top:4px;border:none;cursor:pointer;font-family:inherit;
+    background:var(--terracotta);color:#fff;
+    font-weight:700;font-size:.8rem;
+    padding:10px 16px;border-radius:11px;
+    display:inline-flex;align-items:center;gap:7px;
+    transition:all .22s ease;
+    box-shadow:0 6px 16px rgba(200,82,43,.28);
+  }
+  .btn-complaint:hover{
+    background:var(--terracotta-dark);
+    transform:translateY(-2px);
+    box-shadow:0 10px 22px rgba(200,82,43,.36);
+  }
+  .btn-complaint:active{transform:scale(.97);}
+
+  .kontak-visual{
+    background:linear-gradient(155deg,#3a2921,var(--ink));
+    color:var(--cream);border-radius:26px;padding:30px 32px;
+    box-shadow:var(--shadow-md);
+  }
+  .kontak-visual h3{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:600;margin-bottom:10px;color:#fff;}
+  .kontak-visual p{font-size:.9rem;color:#cfc5b9;line-height:1.75;margin-bottom:20px;}
+  .btn-wa{
     display:inline-flex;align-items:center;gap:10px;
     background:linear-gradient(135deg,#25D366,#1da851);color:#fff;
-    font-weight:800;font-size:.92rem;padding:14px 24px;border-radius:14px;
-    text-decoration:none;margin-bottom:22px;
+    font-weight:800;font-size:.9rem;padding:13px 24px;border-radius:14px;
+    text-decoration:none;box-shadow:0 10px 24px rgba(37,211,102,.32);transition:.25s;
   }
-  .meta-list{border-top:1px dashed var(--line);padding-top:16px;font-size:.86rem;color:var(--ink-soft);display:flex;flex-direction:column;gap:8px;}
+  .btn-wa:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(37,211,102,.42);}
 
-  .form-group{margin-bottom:16px;}
-  .form-group label{display:block;font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:6px;}
-  .form-group input, .form-group textarea{
-    width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
-    background:var(--cream);color:var(--ink);font-family:inherit;font-size:.9rem;
+  /* QUICK FORM */
+  .quick-form-group{margin-bottom:14px;}
+  .quick-form-group label{display:block;font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:6px;}
+  .quick-form-group input, .quick-form-group textarea{
+    width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);
+    background:var(--cream);color:var(--ink);font-family:inherit;font-size:.9rem;outline:none;transition:.2s;
   }
-  .form-group textarea{min-height:110px;resize:vertical;}
+  .quick-form-group input:focus, .quick-form-group textarea:focus{
+    border-color:var(--terracotta);background:var(--white);box-shadow:0 0 0 3px rgba(200,82,43,.12);
+  }
+  .quick-form-group textarea{min-height:96px;resize:vertical;}
   .submit-btn{
     border:none;cursor:pointer;font-family:inherit;
-    background:var(--ink);color:var(--cream);font-weight:800;font-size:.9rem;
-    padding:14px 24px;border-radius:13px;transition:.25s;
+    background:var(--ink);color:var(--cream);font-weight:800;font-size:.88rem;
+    padding:13px 24px;border-radius:12px;transition:.25s;
   }
-  .submit-btn:hover{background:var(--terracotta);}
+  .submit-btn:hover{background:var(--terracotta);transform:translateY(-1px);}
 
+  /* CART MODAL */
   .cart-overlay{
-    position:fixed;inset:0;z-index:1000;background:rgba(36,31,26,.5);
+    position:fixed;inset:0;z-index:1100;background:rgba(36,31,26,.55);
     backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px;
   }
-  .cart-overlay.active{display:flex;}
+  .cart-overlay.active{display:flex;animation:fadeIn .25s ease;}
   .cart-modal{background:var(--cream);width:100%;max-width:520px;max-height:88vh;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-lg);}
   .cart-header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;background:var(--white);border-bottom:1px solid var(--line);}
   .cart-header h2{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:700;}
-  .close-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--cream);color:var(--ink);font-size:1.15rem;cursor:pointer;}
+  .close-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--cream);color:var(--ink);font-size:1.15rem;cursor:pointer;display:grid;place-items:center;}
+  .close-btn:hover{background:var(--terracotta);border-color:var(--terracotta);color:#fff;}
   .cart-body{padding:10px 24px;overflow-y:auto;flex:1;}
   .cart-empty{text-align:center;padding:40px 10px;color:var(--ink-soft);}
   .cart-item{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px dashed var(--line);}
@@ -155,39 +272,333 @@
   .checkout-btn{width:100%;border:none;cursor:pointer;font-family:inherit;background:linear-gradient(135deg,#25D366,#1da851);color:#fff;font-weight:800;font-size:.95rem;padding:15px;border-radius:14px;}
   .checkout-btn:disabled{background:#c5cbc7;cursor:not-allowed;}
 
+  /* TOAST */
+  .toast{
+    position:fixed;bottom:24px;right:24px;z-index:1300;
+    background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;
+    font-size:.84rem;font-weight:600;display:flex;align-items:center;gap:9px;
+    box-shadow:var(--shadow-md);opacity:0;transform:translateY(14px);
+    pointer-events:none;transition:all .25s ease;
+  }
+  .toast.show{opacity:1;transform:translateY(0);}
+  .toast .tick{width:22px;height:22px;border-radius:50%;background:var(--sage);display:grid;place-items:center;font-size:.75rem;font-weight:800;}
+
+  @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+  @keyframes slideUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+  /* ============ MODAL KOMPLAIN / SERVIS ============ */
+  .complaint-overlay{
+    position:fixed;inset:0;z-index:1200;
+    background:rgba(36,31,26,.55);
+    backdrop-filter:blur(6px);
+    display:none;align-items:center;justify-content:center;
+    padding:18px;
+  }
+  .complaint-overlay.active{display:flex;animation:fadeIn .25s ease;}
+  .complaint-modal{
+    background:var(--cream);width:100%;max-width:680px;
+    max-height:92vh;border-radius:24px;overflow:hidden;
+    display:flex;flex-direction:column;
+    box-shadow:var(--shadow-lg);
+    animation:slideUp .32s cubic-bezier(.2,.8,.3,1);
+    border:1px solid var(--line);
+  }
+  .complaint-header{
+    display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
+    padding:20px 24px 16px;background:var(--white);
+    border-bottom:1px solid var(--line);
+  }
+  .complaint-header .ch-title{display:flex;align-items:flex-start;gap:12px;}
+  .complaint-header h2{
+    font-family:'Fraunces',serif;font-size:1.25rem;
+    font-weight:700;letter-spacing:-.02em;line-height:1.2;
+  }
+  .complaint-header .ch-sub{
+    font-size:.82rem;color:var(--ink-soft);margin-top:4px;line-height:1.45;
+  }
+  .complaint-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    margin-top:8px;padding:4px 11px;border-radius:999px;
+    font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--terracotta-dark);background:rgba(200,82,43,.1);
+    border:1px solid rgba(200,82,43,.25);
+  }
+  .complaint-header .ch-icon{
+    width:38px;height:38px;border-radius:11px;flex-shrink:0;
+    background:rgba(200,82,43,.12);
+    display:grid;place-items:center;font-size:1.05rem;
+  }
+  .complaint-body{padding:18px 24px 24px;overflow-y:auto;}
+
+  .cf-topic-label{
+    display:block;font-size:.8rem;font-weight:700;
+    color:var(--ink);margin-bottom:8px;
+  }
+  .cf-tabs{
+    display:grid;grid-template-columns:1fr 1fr;gap:6px;
+    background:var(--cream-2);padding:5px;border-radius:14px;
+    border:1px solid var(--line);margin-bottom:10px;
+  }
+  .cf-tab{
+    border:none;cursor:pointer;font-family:inherit;
+    padding:10px 14px;border-radius:10px;
+    background:transparent;color:var(--ink-soft);
+    font-size:.84rem;font-weight:700;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    transition:all .2s ease;
+  }
+  .cf-tab:hover{color:var(--ink);}
+  .cf-tab.active{
+    background:var(--white);color:var(--terracotta);
+    box-shadow:var(--shadow-sm);
+  }
+  .cf-diff-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;
+    margin-bottom:16px;
+  }
+  .cf-diff-card{
+    background:var(--white);border:1.5px solid var(--line);
+    border-radius:12px;padding:10px 12px;cursor:pointer;
+    transition:all .2s ease;text-align:left;font-family:inherit;
+  }
+  .cf-diff-card:hover{border-color:rgba(200,82,43,.45);}
+  .cf-diff-card.active{
+    border-color:var(--terracotta);
+    background:rgba(200,82,43,.05);
+    box-shadow:0 4px 14px rgba(200,82,43,.08);
+  }
+  .cf-diff-title{
+    font-size:.78rem;font-weight:800;color:var(--ink);
+    display:flex;align-items:center;justify-content:space-between;gap:6px;
+    margin-bottom:3px;
+  }
+  .cf-diff-card.active .cf-diff-title{color:var(--terracotta-dark);}
+  .cf-diff-tag{
+    font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;
+    padding:2px 6px;border-radius:999px;background:var(--cream-2);color:var(--ink-soft);
+  }
+  .cf-diff-card.active .cf-diff-tag{background:var(--terracotta);color:#fff;}
+  .cf-diff-desc{font-size:.74rem;color:var(--ink-soft);line-height:1.45;}
+
+  .cf-picker-box{
+    background:var(--white);border:1.5px solid var(--line);
+    border-radius:16px;padding:14px;margin-bottom:16px;
+  }
+  .cf-picker-head{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin-bottom:10px;flex-wrap:wrap;
+  }
+  .cf-picker-title{
+    display:flex;align-items:center;gap:7px;
+    font-size:.82rem;font-weight:800;color:var(--ink);
+  }
+  .cf-picker-clear{
+    border:none;background:none;cursor:pointer;font-family:inherit;
+    font-size:.76rem;font-weight:700;color:var(--terracotta);
+    padding:2px 4px;border-radius:6px;transition:background .15s;
+  }
+  .cf-picker-clear:hover{background:rgba(200,82,43,.1);text-decoration:underline;}
+  .cf-picker-clear:disabled{opacity:.45;cursor:default;text-decoration:none;background:none;}
+  .cf-cat-pills{
+    display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;
+  }
+  .cf-cat-pill{
+    border:1px solid var(--line);background:var(--white);
+    color:var(--ink-soft);font-family:inherit;font-size:.73rem;font-weight:700;
+    padding:6px 11px;border-radius:9px;cursor:pointer;transition:all .18s;
+  }
+  .cf-cat-pill:hover{border-color:var(--ink-soft);color:var(--ink);}
+  .cf-cat-pill.active{
+    background:var(--ink);border-color:var(--ink);color:#fff;
+  }
+  .cf-prod-grid{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;
+    max-height:245px;overflow-y:auto;padding-right:4px;
+  }
+  .cf-prod-grid::-webkit-scrollbar{width:7px;}
+  .cf-prod-grid::-webkit-scrollbar-track{background:var(--cream);border-radius:10px;}
+  .cf-prod-grid::-webkit-scrollbar-thumb{background:#c2b5a3;border-radius:10px;}
+  .cf-prod-card{
+    display:flex;align-items:center;gap:10px;
+    padding:8px 10px;border-radius:12px;
+    border:1.5px solid var(--line);background:var(--white);
+    cursor:pointer;transition:all .18s;text-align:left;width:100%;
+    font-family:inherit;
+  }
+  .cf-prod-card:hover{border-color:rgba(200,82,43,.5);background:var(--cream);}
+  .cf-prod-card.selected{
+    border-color:var(--terracotta);
+    background:rgba(200,82,43,.06);
+  }
+  .cf-prod-thumb{
+    width:44px;height:44px;border-radius:9px;overflow:hidden;flex-shrink:0;
+    background:var(--cream-2);border:1px solid var(--line);
+    display:grid;place-items:center;font-size:1.25rem;
+  }
+  .cf-prod-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+  .cf-prod-meta{flex:1;min-width:0;}
+  .cf-prod-name{
+    font-size:.78rem;font-weight:700;color:var(--ink);line-height:1.25;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .cf-prod-price{
+    font-size:.71rem;font-weight:600;color:var(--ink-soft);margin-top:2px;
+  }
+  .cf-prod-check{
+    width:20px;height:20px;border-radius:6px;flex-shrink:0;
+    border:1.5px solid #c9bba7;background:#fff;
+    display:grid;place-items:center;color:#fff;font-size:.72rem;font-weight:900;
+    transition:all .18s;
+  }
+  .cf-prod-card.selected .cf-prod-check{
+    background:var(--terracotta);border-color:var(--terracotta);
+  }
+  .cf-selected-bar{
+    margin-top:11px;padding-top:10px;border-top:1px dashed var(--line);
+    display:flex;align-items:center;flex-wrap:wrap;gap:6px;
+    font-size:.76rem;
+  }
+  .cf-selected-label{font-weight:800;color:var(--sage-dark);margin-right:2px;}
+  .cf-selected-empty{color:var(--ink-soft);font-style:italic;}
+  .cf-sel-chip{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:3px 9px;border-radius:999px;
+    border:1px solid var(--terracotta);background:rgba(200,82,43,.07);
+    color:var(--terracotta-dark);font-size:.72rem;font-weight:700;
+    cursor:pointer;font-family:inherit;
+  }
+  .cf-sel-chip:hover{background:rgba(200,82,43,.15);}
+  .cf-optional-toggle{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 14px;border-radius:12px;border:1.5px dashed var(--line);
+    background:var(--white);margin-bottom:14px;cursor:pointer;
+    font-family:inherit;font-size:.8rem;font-weight:700;color:var(--ink);width:100%;
+  }
+  .cf-optional-toggle:hover{border-color:var(--terracotta);color:var(--terracotta);}
+
+  .cf-subcat-wrap{margin-bottom:16px;}
+  .cf-subcat-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px;}
+  .cf-subcat-pill{
+    border:1.5px solid var(--line);background:var(--white);
+    color:var(--ink-soft);font-family:inherit;font-size:.78rem;font-weight:700;
+    padding:8px 13px;border-radius:10px;cursor:pointer;transition:all .18s;
+  }
+  .cf-subcat-pill:hover{border-color:var(--ink-soft);color:var(--ink);}
+  .cf-subcat-pill.active{
+    border-color:var(--terracotta);color:var(--terracotta-dark);
+    background:rgba(200,82,43,.07);box-shadow:0 0 0 1px rgba(200,82,43,.2);
+  }
+  .cf-subcat-hint{
+    margin-top:8px;padding:9px 12px;border-radius:10px;
+    background:var(--white);border:1px solid var(--line);
+    font-size:.77rem;color:var(--ink-soft);line-height:1.5;
+  }
+  .cf-subcat-hint strong{color:var(--ink);}
+  .form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+  .form-group{margin-bottom:14px;}
+  .form-group label{
+    display:block;font-size:.8rem;font-weight:700;
+    color:var(--ink);margin-bottom:6px;
+    letter-spacing:.02em;
+  }
+  .form-group label .req{color:var(--terracotta);}
+  .form-group input,
+  .form-group select,
+  .form-group textarea{
+    width:100%;padding:11px 14px;
+    font-family:inherit;font-size:.88rem;
+    color:var(--ink);background:var(--white);
+    border:1.5px solid var(--line);
+    border-radius:10px;outline:none;
+    transition:border-color .2s, box-shadow .2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus{
+    border-color:var(--terracotta);
+    box-shadow:0 0 0 3px rgba(200,82,43,.12);
+  }
+  .form-group textarea{resize:vertical;min-height:86px;}
+  .char-count{
+    text-align:right;font-size:.72rem;
+    color:var(--ink-soft);margin-top:4px;opacity:.7;
+  }
+  .form-actions{
+    display:flex;gap:10px;justify-content:flex-end;
+    margin-top:18px;margin-bottom:0;
+  }
+  .btn-cancel{
+    border:1.5px solid var(--line);background:transparent;
+    color:var(--ink-soft);font-family:inherit;
+    font-weight:700;font-size:.85rem;
+    padding:11px 20px;border-radius:10px;
+    cursor:pointer;transition:all .2s;
+  }
+  .btn-cancel:hover{background:var(--cream-2);border-color:var(--ink-soft);}
+  .btn-submit{
+    border:none;cursor:pointer;font-family:inherit;
+    background:linear-gradient(135deg,#25D366,#1da851);
+    color:#fff;font-weight:800;font-size:.85rem;
+    padding:11px 22px;border-radius:10px;
+    display:flex;align-items:center;gap:8px;
+    transition:all .25s;box-shadow:0 6px 16px rgba(37,211,102,.3);
+  }
+  .btn-submit:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(37,211,102,.4);}
+  .btn-submit:active{transform:scale(.97);}
+
+  /* FOOTER */
   footer.site-footer{
-    background:var(--ink);color:#cfc6bb;padding:52px 0 28px;
-    border-radius:32px 32px 0 0;margin-top:30px;
+    background:linear-gradient(180deg,#2c2019,#1e1511);color:#cfc6bb;padding:56px 0 28px;
+    border-radius:32px 32px 0 0;margin-top:20px;
   }
   .footer-top{display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:36px;margin-bottom:32px;}
   .footer-brand .logo{color:var(--cream);margin-bottom:14px;display:inline-flex;}
   .footer-brand .logo-text .name{color:var(--cream);}
-  .footer-brand .logo-text .tag{color:#8a8078;}
-  .footer-brand p{font-size:.86rem;line-height:1.8;max-width:340px;color:#a89e94;}
+  .footer-brand .logo-text .tag{color:#9a8d82;}
+  .footer-brand p{font-size:.86rem;line-height:1.8;max-width:340px;color:#b4a89d;}
   .footer-col h5{font-family:'Fraunces',serif;font-size:1rem;color:var(--cream);margin-bottom:14px;}
-  .footer-col a{display:block;font-size:.86rem;color:#a89e94;text-decoration:none;margin-bottom:10px;}
+  .footer-col a{display:block;font-size:.86rem;color:#b4a89d;text-decoration:none;margin-bottom:10px;transition:.2s;}
   .footer-col a:hover{color:var(--gold-light);}
+  .footer-col p{font-size:.86rem;color:#b4a89d;}
   .footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.78rem;color:#8a8078;}
 
-  @media (max-width:900px){
-    .contact-grid{grid-template-columns:1fr;}
-    .footer-top{grid-template-columns:1fr;}
+  @media (max-width:960px){
+    .header-inner{justify-content:center;}
+    nav.main-nav{order:3;width:100%;justify-content:center;}
+    .hero{margin:16px 16px 0;border-radius:24px;}
+    .hero-inner{padding:48px 30px;}
+    .kontak-grid{grid-template-columns:1fr;}
+    .footer-top{grid-template-columns:1fr 1fr;}
+    .footer-brand{grid-column:1/-1;}
   }
   @media (max-width:600px){
-    body{padding-top:114px;}
-    .header-inner{padding:12px 16px;justify-content:center;}
-    nav.main-nav{order:3;width:100%;justify-content:center;}
+    body{padding-top:118px;}
+    .container{padding:0 18px;}
+    .header-inner{padding:12px 18px;}
+    nav.main-nav a{font-size:.76rem;padding:7px 10px;}
     .contact-pill{display:none;}
+    .hero{margin:12px 12px 0;border-radius:20px;min-height:38vh;}
+    .hero-inner{padding:36px 22px;}
+    .hero-cta{flex-direction:column;}
+    .btn-primary,.btn-ghost{width:100%;justify-content:center;}
+    .footer-top{grid-template-columns:1fr;}
+    .complaint-modal{max-height:94vh;border-radius:20px;}
+    .complaint-header,.complaint-body{padding-left:16px;padding-right:16px;}
+    .cf-diff-grid,.cf-prod-grid,.form-row-2{grid-template-columns:1fr;}
+    .form-actions{flex-direction:column-reverse;}
+    .btn-cancel,.btn-submit{width:100%;justify-content:center;}
   }
+  @media (prefers-reduced-motion:reduce){.hero-bg .bg-video{display:none;}}
 </style>
 </head>
 <body>
 
   <!-- HEADER: KONTAK -->
-  <header class="site-header">
+  <header class="site-header" id="siteHeader">
     <div class="header-inner">
       <a href="index.html" class="logo">
-        <span class="logo-mark">A</span>
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+CjxkZWZzPjxjbGlwUGF0aCBpZD0iYyI+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMjAwIiByPSIxNjgiLz48L2NsaXBQYXRoPjwvZGVmcz4KPGNpcmNsZSBjeD0iMjAwIiBjeT0iMjAwIiByPSIxOTAiIGZpbGw9IiNiODVjMzgiLz4KPGNpcmNsZSBjeD0iMjAwIiBjeT0iMjAwIiByPSIxNzkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U2Yzg4NyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSIyIDkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSIyMDAiIGN5PSIyMDAiIHI9IjE2OCIgZmlsbD0iI2Y3ZjFlOCIvPgo8ZyBjbGlwLXBhdGg9InVybCgjYykiPgo8Y2lyY2xlIGN4PSIyMDAiIGN5PSIyNDAiIHI9IjEzMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTZjODg3IiBzdHJva2Utb3BhY2l0eT0iLjU1IiBzdHJva2Utd2lkdGg9IjI2MCIgc3Ryb2tlLWRhc2hhcnJheT0iMzQgMzQiLz4KPGNpcmNsZSBjeD0iMjAwIiBjeT0iMjQwIiByPSI5NiIgZmlsbD0iI2YzZDlhMCIvPgo8L2c+CjxyZWN0IHg9IjExNiIgeT0iMTk2IiB3aWR0aD0iMzgiIGhlaWdodD0iNTIiIHJ4PSI2IiBmaWxsPSIjYzk5NzNmIi8+PHJlY3QgeD0iMTI3IiB5PSIxNzAiIHdpZHRoPSIxNiIgaGVpZ2h0PSIzMCIgcng9IjMiIGZpbGw9IiNjOTk3M2YiLz48cmVjdCB4PSIxMjUiIHk9IjE2MiIgd2lkdGg9IjIwIiBoZWlnaHQ9IjEwIiByeD0iMyIgZmlsbD0iIzlkNGEyYiIvPjxyZWN0IHg9IjEyMCIgeT0iMjEyIiB3aWR0aD0iMzAiIGhlaWdodD0iMjIiIHJ4PSIzIiBmaWxsPSIjZmZmZGY5Ii8+CjxwYXRoIGQ9Ik0yNTAgMjUwIEwyNDYgMTkwIFEyNjIgMTc2IDI5NiAxOTAgTDMwMCAyNTAgWiIgZmlsbD0iI2VmZTZkOCIgc3Ryb2tlPSIjMjQxZjFhIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxwYXRoIGQ9Ik0yNTIgMTkyIFEyNzIgMjA0IDI5NCAxOTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI0MWYxYSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48Y2lyY2xlIGN4PSIyNzMiIGN5PSIyMjQiIHI9IjE0IiBmaWxsPSIjNzc4NTVmIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5OTczZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0yMDAgMjUwIEMxOTYgMjEwIDE4NiAxNzggMTY4IDE0MCIvPjxwYXRoIGQ9Ik0yMDAgMjUwIEMyMDAgMjA1IDIwMCAxNjUgMjAwIDExMiIvPjxwYXRoIGQ9Ik0yMDAgMjUwIEMyMDQgMjEwIDIxNCAxNzggMjMyIDE0MCIvPjwvZz4KPGcgZmlsbD0iI2U2Yzg4NyIgc3Ryb2tlPSIjYzk5NzNmIiBzdHJva2Utd2lkdGg9IjIiPjxlbGxpcHNlIGN4PSIyMDAiIGN5PSIxMTIiIHJ4PSI1IiByeT0iMTAiLz48ZWxsaXBzZSBjeD0iMTkyIiBjeT0iMTMwIiByeD0iNSIgcnk9IjEwIiB0cmFuc2Zvcm09InJvdGF0ZSgtMTggMTkyIDEzMCkiLz48ZWxsaXBzZSBjeD0iMjA4IiBjeT0iMTMwIiByeD0iNSIgcnk9IjEwIiB0cmFuc2Zvcm09InJvdGF0ZSgxOCAyMDggMTMwKSIvPjxlbGxpcHNlIGN4PSIxOTMiIGN5PSIxNTIiIHJ4PSI1IiByeT0iMTAiIHRyYW5zZm9ybT0icm90YXRlKC0xOCAxOTMgMTUyKSIvPjxlbGxpcHNlIGN4PSIyMDciIGN5PSIxNTIiIHJ4PSI1IiByeT0iMTAiIHRyYW5zZm9ybT0icm90YXRlKDE4IDIwNyAxNTIpIi8+PGVsbGlwc2UgY3g9IjE2OCIgY3k9IjE0MCIgcng9IjUiIHJ5PSIxMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTM1IDE2OCAxNDApIi8+PGVsbGlwc2UgY3g9IjE3NiIgY3k9IjE1OCIgcng9IjUiIHJ5PSIxMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTMwIDE3NiAxNTgpIi8+PGVsbGlwc2UgY3g9IjIzMiIgY3k9IjE0MCIgcng9IjUiIHJ5PSIxMCIgdHJhbnNmb3JtPSJyb3RhdGUoMzUgMjMyIDE0MCkiLz48ZWxsaXBzZSBjeD0iMjI0IiBjeT0iMTU4IiByeD0iNSIgcnk9IjEwIiB0cmFuc2Zvcm09InJvdGF0ZSgzMCAyMjQgMTU4KSIvPjwvZz4KPGVsbGlwc2UgY3g9IjIzNiIgY3k9IjI1NiIgcng9IjI2IiByeT0iMTQiIGZpbGw9IiM3Nzg1NWYiIHRyYW5zZm9ybT0icm90YXRlKC0yMCAyMzYgMjU2KSIvPjxlbGxpcHNlIGN4PSIxNjYiIGN5PSIyNTgiIHJ4PSIyNCIgcnk9IjEzIiBmaWxsPSIjNWQ2YjQ4IiB0cmFuc2Zvcm09InJvdGF0ZSgxOCAxNjYgMjU4KSIvPgo8Y2lyY2xlIGN4PSIxNTAiIGN5PSIyNjIiIHI9IjE3IiBmaWxsPSIjYzI0YTJlIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjY0IiByPSIxNSIgZmlsbD0iI2MyNGEyZSIvPjxwYXRoIGQ9Ik0xNDQgMjQ4IGw2IDYgbDYgLTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVkNmI0OCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGVsbGlwc2UgY3g9IjE3NiIgY3k9IjI1MCIgcng9IjEzIiByeT0iMTciIGZpbGw9IiNmZmZkZjkiIHN0cm9rZT0iI2M5OTczZiIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjIwMiIgY3k9IjI1MiIgcng9IjEzIiByeT0iMTciIGZpbGw9IiNmZmZkZjkiIHN0cm9rZT0iI2M5OTczZiIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjIyOCIgY3k9IjI1MCIgcng9IjEzIiByeT0iMTciIGZpbGw9IiNmNmU3YzgiIHN0cm9rZT0iI2M5OTczZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxwYXRoIGQ9Ik0xMTIgMjYyIEwyODggMjYyIEwyNjQgMzMyIFEyMDAgMzQ2IDEzNiAzMzIgWiIgZmlsbD0iI2M5OTczZiIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiM4YTVhMjIiIHN0cm9rZS13aWR0aD0iMi41IiBvcGFjaXR5PSIuNyI+PHBhdGggZD0iTTExOCAyODAgUTIwMCAyOTAgMjgyIDI4MCIvPjxwYXRoIGQ9Ik0xMjQgMjk4IFEyMDAgMzA4IDI3NiAyOTgiLz48cGF0aCBkPSJNMTMwIDMxNiBRMjAwIDMyNiAyNzAgMzE2Ii8+PHBhdGggZD0iTTE0NiAyNjQgTDE1MiAzMzQiLz48cGF0aCBkPSJNMTc4IDI2NCBMMTgwIDM0MCIvPjxwYXRoIGQ9Ik0yMTAgMjY0IEwyMTAgMzQyIi8+PHBhdGggZD0iTTI0MiAyNjQgTDI0MCAzNDAiLz48cGF0aCBkPSJNMjcyIDI2NCBMMjU2IDMzNCIvPjwvZz4KPHJlY3QgeD0iMTAyIiB5PSIyNDYiIHdpZHRoPSIxOTYiIGhlaWdodD0iMjAiIHJ4PSIxMCIgZmlsbD0iI2E4NzAyZiIvPgo8cG9seWdvbiBwb2ludHM9IjMwLDMzNiA1NiwzMzYgNTYsMzcyIDMwLDM3MiA0MiwzNTQiIGZpbGw9IiM0YTU2MzgiLz48cG9seWdvbiBwb2ludHM9IjM3MCwzMzYgMzQ0LDMzNiAzNDQsMzcyIDM3MCwzNzIgMzU4LDM1NCIgZmlsbD0iIzRhNTYzOCIvPgo8cmVjdCB4PSI1MiIgeT0iMzI2IiB3aWR0aD0iMjk2IiBoZWlnaHQ9IjQ2IiBmaWxsPSIjNWQ2YjQ4Ii8+Cjx0ZXh0IHg9IjIwMCIgeT0iMzYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iRnJhdW5jZXMsIEdlb3JnaWEsIHNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjMwIiBsZXR0ZXItc3BhY2luZz0iNSIgZmlsbD0iI2ZmZmRmOSI+QU5BR0FUQTwvdGV4dD4KPC9zdmc+" alt="Logo Anagata Sembako Pilihan" class="logo-img">
         <span class="logo-text"><span class="name">Anagata</span><span class="tag">Sembako Pilihan</span></span>
       </a>
       <nav class="main-nav" aria-label="Navigasi utama">
@@ -204,43 +615,113 @@
     </div>
   </header>
 
+  <!-- BANNER KONTAK -->
+  <section class="hero banner">
+    <div class="hero-bg">
+      <video class="bg-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+        <source src="foto dan vidio/index.vidio kontak.html.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-inner">
+      <span class="eyebrow-light">✦ Hubungi Kami · Setiap Hari 07.00 – 20.00</span>
+      <h1 class="banner-title">Kami siap membantu, <em>kapan pun Anda butuh.</em></h1>
+      <p>Dari pertanyaan produk, harga, pengiriman, hingga layanan komplain produk dan servis — tim Anagata siap menindaklanjuti langsung lewat WhatsApp.</p>
+      <div class="hero-cta">
+        <a href="https://wa.me/6289665768200" target="_blank" rel="noopener" class="btn-primary">💬 Chat WhatsApp</a>
+        <a href="#kontak-isi" class="btn-ghost">📍 Lihat Info &amp; Komplain</a>
+      </div>
+    </div>
+  </section>
+
   <main class="container">
     <div class="page-top-bar">
       <div class="breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span class="current">Kontak</span></div>
     </div>
 
-    <section class="section">
-      <div class="section-label">Layanan Pelanggan</div>
-      <h1 class="section-title">Hubungi <em>Anagata</em></h1>
-      <p class="section-sub">Kirim pertanyaan ketersediaan stok, info ongkir, atau pesan langsung ke WhatsApp resmi kami.</p>
+    <section class="section" id="kontak-isi">
+      <div style="text-align:center;">
+        <span class="section-label" style="justify-content:center;display:flex;">Kontak &amp; Layanan</span>
+        <h2 class="section-title">Mari <em>terhubung</em> dengan kami</h2>
+        <p class="section-sub">Kami siap membantu — dari pertanyaan produk, pengiriman, hingga keluhan pesanan.</p>
+      </div>
 
-      <div class="contact-grid">
-        <div class="info-card">
-          <h2>WhatsApp &amp; Info Toko</h2>
-          <p>Klik tombol di bawah untuk terhubung langsung ke nomor WhatsApp layanan Anagata.</p>
-          <a href="https://wa.me/6289665768200" target="_blank" rel="noopener" class="wa-big-btn">💬 Chat WhatsApp: 089665768200</a>
-          <div class="meta-list">
-            <div><strong>Nomor WhatsApp:</strong> 089665768200</div>
-            <div><strong>Halaman Katalog:</strong> <a href="produk-anagata (4).html" style="color:var(--terracotta);font-weight:700;">Lihat Produk</a></div>
+      <div class="kontak-grid">
+        <div class="kontak-card">
+          <h3>Informasi Kontak</h3>
+          <div class="kontak-item">
+            <div class="kontak-icon">📱</div>
+            <div>
+              <h4>WhatsApp</h4>
+              <a href="https://wa.me/6289665768200" target="_blank" rel="noopener">089665768200</a>
+              <div class="sub">Respon cepat, dibalas manusia</div>
+            </div>
+          </div>
+          <div class="kontak-item">
+            <div class="kontak-icon">📞</div>
+            <div>
+              <h4>Telepon</h4>
+              <a href="tel:089665768200">089665768200</a>
+              <div class="sub">Setiap hari, 07.00 – 20.00 WIB</div>
+            </div>
+          </div>
+          <div class="kontak-item">
+            <div class="kontak-icon">🕐</div>
+            <div>
+              <h4>Jam Operasional</h4>
+              <p>Setiap hari, 07.00 – 20.00 WIB</p>
+              <div class="sub">Termasuk Minggu &amp; hari besar</div>
+            </div>
+          </div>
+          <div class="kontak-item">
+            <div class="kontak-icon">📍</div>
+            <div>
+              <h4>Lokasi</h4>
+              <p>Jl. Pasar Baru No. 12, Indonesia</p>
+              <div class="sub">Pengiriman area sekitar</div>
+            </div>
+          </div>
+          <div class="kontak-item">
+            <div class="kontak-icon" style="background:rgba(200,82,43,.14);">🛠️</div>
+            <div>
+              <h4>Komplain Produk &amp; Servis</h4>
+              <p style="margin-bottom:8px;">Pilih jenis kendala agar langsung ditangani tim terkait:</p>
+              <div style="font-size:.82rem;color:var(--ink-soft);line-height:1.55;margin-bottom:12px;">
+                <div><strong>📦 Komplain Produk:</strong> Barang rusak, kemasan bocor, salah/kurang item, timbangan, atau retur.</div>
+                <div><strong>🛠️ Komplain Servis:</strong> Pelayanan admin, keterlambatan kurir/pengiriman, antrean, atau pembayaran.</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn-complaint" onclick="openComplaint('produk')">📦 Komplain Produk</button>
+                <button type="button" class="btn-complaint" onclick="openComplaint('servis')" style="background:var(--ink);box-shadow:0 6px 16px rgba(42,31,26,.22);">🛠️ Komplain Servis</button>
+              </div>
+            </div>
           </div>
         </div>
 
-        <form class="form-card" onsubmit="sendContactWA(event)">
-          <h2>Kirim Pesan Cepat via WA</h2>
-          <div class="form-group">
-            <label for="nama">Nama Anda</label>
-            <input type="text" id="nama" required placeholder="Contoh: Rina">
+        <div class="kontak-col-right">
+          <form class="form-card" onsubmit="sendContactWA(event)">
+            <h3>Kirim Pesan Cepat via WA</h3>
+            <div class="quick-form-group">
+              <label for="nama">Nama Anda</label>
+              <input type="text" id="nama" required placeholder="Contoh: Rina">
+            </div>
+            <div class="quick-form-group">
+              <label for="pesan">Pesan / Pertanyaan</label>
+              <textarea id="pesan" required placeholder="Tanyakan stok produk, satuan, atau pengiriman..."></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Kirim ke WhatsApp →</button>
+          </form>
+
+          <div class="kontak-visual">
+            <h3>Butuh bantuan cepat?</h3>
+            <p>Chat kami langsung di WhatsApp — dibalas oleh manusia, bukan robot. Kami siap membantu memilih produk, menimbang, dan mengantar.</p>
+            <a href="https://wa.me/6289665768200" target="_blank" rel="noopener" class="btn-wa">💬 Chat Sekarang</a>
           </div>
-          <div class="form-group">
-            <label for="pesan">Pesan / Pertanyaan</label>
-            <textarea id="pesan" required placeholder="Tanyakan stok produk, satuan, atau pengiriman..."></textarea>
-          </div>
-          <button type="submit" class="submit-btn">Kirim ke WhatsApp →</button>
-        </form>
+        </div>
       </div>
     </section>
   </main>
 
+  <!-- MODAL KERANJANG -->
   <div class="cart-overlay" id="cartOverlay">
     <div class="cart-modal" role="dialog" aria-modal="true" aria-label="Keranjang belanja">
       <div class="cart-header">
@@ -255,12 +736,109 @@
     </div>
   </div>
 
+  <div class="toast" id="toast"><span class="tick">✓</span><span id="toastMsg">Berhasil</span></div>
+
+  <!-- ============ MODAL FORMULIR KOMPLAIN / SERVIS ============ -->
+  <div class="complaint-overlay" id="complaintOverlay" role="dialog" aria-modal="true" aria-labelledby="complaintTitle">
+    <div class="complaint-modal">
+      <div class="complaint-header">
+        <div class="ch-title">
+          <span class="ch-icon">🛠️</span>
+          <div>
+            <h2 id="complaintTitle">Formulir Komplain &amp; Layanan Pelanggan</h2>
+            <div class="ch-sub">Setiap laporan tercatat &amp; langsung ditinjau tim Anagata.</div>
+            <span class="complaint-badge">Garansi Respon 1&times;24 Jam</span>
+          </div>
+        </div>
+        <button type="button" class="close-btn" onclick="closeComplaint()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="complaint-body">
+        <form id="complaintForm" onsubmit="submitComplaint(event)">
+          <span class="cf-topic-label">Pilih Jenis Komplain (Produk vs Servis)</span>
+          <div class="cf-tabs" role="tablist" aria-label="Jenis Komplain">
+            <button type="button" class="cf-tab active" data-cf-mode="produk" onclick="setComplaintMode('produk')">📦 Komplain Produk</button>
+            <button type="button" class="cf-tab" data-cf-mode="servis" onclick="setComplaintMode('servis')">🛠️ Komplain Servis</button>
+          </div>
+
+          <div class="cf-diff-grid">
+            <button type="button" class="cf-diff-card active" data-cf-mode="produk" onclick="setComplaintMode('produk')">
+              <div class="cf-diff-title"><span>📦 Komplain Produk</span><span class="cf-diff-tag">Barang</span></div>
+              <div class="cf-diff-desc">Barang rusak, kemasan bocor/sobek, kurang item, timbangan, atau tukar/retur.</div>
+            </button>
+            <button type="button" class="cf-diff-card" data-cf-mode="servis" onclick="setComplaintMode('servis')">
+              <div class="cf-diff-title"><span>🛠️ Komplain Servis</span><span class="cf-diff-tag">Layanan</span></div>
+              <div class="cf-diff-desc">Respon admin, ketepatan kurir/pengiriman, proses antrean, atau pembayaran.</div>
+            </button>
+          </div>
+
+          <button type="button" class="cf-optional-toggle" id="cfOptionalToggle" onclick="toggleOptionalPicker()" style="display:none;">
+            <span>📦 Lampirkan Produk Terkait Pesanan (Opsional)</span>
+            <span id="cfOptionalArrow">Tampilkan ▾</span>
+          </button>
+
+          <div class="cf-picker-box" id="cfPickerBox">
+            <div class="cf-picker-head">
+              <div class="cf-picker-title" id="cfPickerTitle">📦 1. Klik Produk yang Ingin Dikomplain (Bisa Pilih Lebih dari Satu)</div>
+              <button type="button" class="cf-picker-clear" id="cfClearProducts" onclick="clearSelectedProducts()" disabled>Hapus Pilihan (0)</button>
+            </div>
+            <div class="cf-cat-pills" id="cfCatPills"></div>
+            <div class="cf-prod-grid" id="cfProdGrid"></div>
+            <div class="cf-selected-bar" id="cfSelectedBar">
+              <span class="cf-selected-label">Produk dipilih (0):</span>
+              <span class="cf-selected-empty">Belum ada produk dipilih</span>
+            </div>
+          </div>
+
+          <div class="cf-subcat-wrap">
+            <label class="cf-topic-label" id="cfSubcatLabel">2. Pilih Bagian Keluhan Produk <span class="req" style="color:var(--terracotta);">*</span></label>
+            <div class="cf-subcat-pills" id="cfSubcatPills"></div>
+            <div class="cf-subcat-hint" id="cfSubcatHint"></div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="cfName">Nama Lengkap <span class="req">*</span></label>
+              <input type="text" id="cfName" name="name" required placeholder="Contoh: Budi Santoso">
+            </div>
+            <div class="form-group">
+              <label for="cfPhone">Nomor WhatsApp <span class="req">*</span></label>
+              <input type="tel" id="cfPhone" name="phone" required placeholder="Contoh: 081234567890">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cfOrderId">Kode Pesanan / Tanggal Belanja (opsional)</label>
+            <input type="text" id="cfOrderId" name="orderId" placeholder="Contoh: SG-12345 atau Belanja 18 Des">
+          </div>
+
+          <div class="form-group">
+            <label for="cfMessage">Detail Keluhan / Permintaan <span class="req">*</span></label>
+            <textarea id="cfMessage" name="message" rows="3" required placeholder="Jelaskan kronologi kendala, jumlah barang, atau harapan penyelesaian..." maxlength="500"></textarea>
+            <div class="char-count"><span id="cfCharCount">0</span>/500 karakter</div>
+          </div>
+
+          <div class="form-group form-actions">
+            <button type="button" class="btn-cancel" onclick="closeComplaint()">Batal</button>
+            <button type="submit" class="btn-submit">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              Kirim via WhatsApp
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
-          <a href="index.html" class="logo"><span class="logo-mark">A</span><span class="logo-text"><span class="name">Anagata</span><span class="tag">Sembako Pilihan</span></span></a>
-          <p>Hubungi Anagata untuk kebutuhan sembako dan informasi pemesanan.</p>
+          <a href="index.html" class="logo">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+CjxkZWZzPjxjbGlwUGF0aCBpZD0iYyI+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMjAwIiByPSIxNjgiLz48L2NsaXBQYXRoPjwvZGVmcz4KPGNpcmNsZSBjeD0iMjAwIiBjeT0iMjAwIiByPSIxOTAiIGZpbGw9IiNiODVjMzgiLz4KPGNpcmNsZSBjeD0iMjAwIiBjeT0iMjAwIiByPSIxNzkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U2Yzg4NyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSIyIDkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSIyMDAiIGN5PSIyMDAiIHI9IjE2OCIgZmlsbD0iI2Y3ZjFlOCIvPgo8ZyBjbGlwLXBhdGg9InVybCgjYykiPgo8Y2lyY2xlIGN4PSIyMDAiIGN5PSIyNDAiIHI9IjEzMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTZjODg3IiBzdHJva2Utb3BhY2l0eT0iLjU1IiBzdHJva2Utd2lkdGg9IjI2MCIgc3Ryb2tlLWRhc2hhcnJheT0iMzQgMzQiLz4KPGNpcmNsZSBjeD0iMjAwIiBjeT0iMjQwIiByPSI5NiIgZmlsbD0iI2YzZDlhMCIvPgo8L2c+CjxyZWN0IHg9IjExNiIgeT0iMTk2IiB3aWR0aD0iMzgiIGhlaWdodD0iNTIiIHJ4PSI2IiBmaWxsPSIjYzk5NzNmIi8+PHJlY3QgeD0iMTI3IiB5PSIxNzAiIHdpZHRoPSIxNiIgaGVpZ2h0PSIzMCIgcng9IjMiIGZpbGw9IiNjOTk3M2YiLz48cmVjdCB4PSIxMjUiIHk9IjE2MiIgd2lkdGg9IjIwIiBoZWlnaHQ9IjEwIiByeD0iMyIgZmlsbD0iIzlkNGEyYiIvPjxyZWN0IHg9IjEyMCIgeT0iMjEyIiB3aWR0aD0iMzAiIGhlaWdodD0iMjIiIHJ4PSIzIiBmaWxsPSIjZmZmZGY5Ii8+CjxwYXRoIGQ9Ik0yNTAgMjUwIEwyNDYgMTkwIFEyNjIgMTc2IDI5NiAxOTAgTDMwMCAyNTAgWiIgZmlsbD0iI2VmZTZkOCIgc3Ryb2tlPSIjMjQxZjFhIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxwYXRoIGQ9Ik0yNTIgMTkyIFEyNzIgMjA0IDI5NCAxOTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI0MWYxYSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48Y2lyY2xlIGN4PSIyNzMiIGN5PSIyMjQiIHI9IjE0IiBmaWxsPSIjNzc4NTVmIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5OTczZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0yMDAgMjUwIEMxOTYgMjEwIDE4NiAxNzggMTY4IDE0MCIvPjxwYXRoIGQ9Ik0yMDAgMjUwIEMyMDAgMjA1IDIwMCAxNjUgMjAwIDExMiIvPjxwYXRoIGQ9Ik0yMDAgMjUwIEMyMDQgMjEwIDIxNCAxNzggMjMyIDE0MCIvPjwvZz4KPGcgZmlsbD0iI2U2Yzg4NyIgc3Ryb2tlPSIjYzk5NzNmIiBzdHJva2Utd2lkdGg9IjIiPjxlbGxpcHNlIGN4PSIyMDAiIGN5PSIxMTIiIHJ4PSI1IiByeT0iMTAiLz48ZWxsaXBzZSBjeD0iMTkyIiBjeT0iMTMwIiByeD0iNSIgcnk9IjEwIiB0cmFuc2Zvcm09InJvdGF0ZSgtMTggMTkyIDEzMCkiLz48ZWxsaXBzZSBjeD0iMjA4IiBjeT0iMTMwIiByeD0iNSIgcnk9IjEwIiB0cmFuc2Zvcm09InJvdGF0ZSgxOCAyMDggMTMwKSIvPjxlbGxpcHNlIGN4PSIxOTMiIGN5PSIxNTIiIHJ4PSI1IiByeT0iMTAiIHRyYW5zZm9ybT0icm90YXRlKC0xOCAxOTMgMTUyKSIvPjxlbGxpcHNlIGN4PSIyMDciIGN5PSIxNTIiIHJ4PSI1IiByeT0iMTAiIHRyYW5zZm9ybT0icm90YXRlKDE4IDIwNyAxNTIpIi8+PGVsbGlwc2UgY3g9IjE2OCIgY3k9IjE0MCIgcng9IjUiIHJ5PSIxMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTM1IDE2OCAxNDApIi8+PGVsbGlwc2UgY3g9IjE3NiIgY3k9IjE1OCIgcng9IjUiIHJ5PSIxMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTMwIDE3NiAxNTgpIi8+PGVsbGlwc2UgY3g9IjIzMiIgY3k9IjE0MCIgcng9IjUiIHJ5PSIxMCIgdHJhbnNmb3JtPSJyb3RhdGUoMzUgMjMyIDE0MCkiLz48ZWxsaXBzZSBjeD0iMjI0IiBjeT0iMTU4IiByeD0iNSIgcnk9IjEwIiB0cmFuc2Zvcm09InJvdGF0ZSgzMCAyMjQgMTU4KSIvPjwvZz4KPGVsbGlwc2UgY3g9IjIzNiIgY3k9IjI1NiIgcng9IjI2IiByeT0iMTQiIGZpbGw9IiM3Nzg1NWYiIHRyYW5zZm9ybT0icm90YXRlKC0yMCAyMzYgMjU2KSIvPjxlbGxpcHNlIGN4PSIxNjYiIGN5PSIyNTgiIHJ4PSIyNCIgcnk9IjEzIiBmaWxsPSIjNWQ2YjQ4IiB0cmFuc2Zvcm09InJvdGF0ZSgxOCAxNjYgMjU4KSIvPgo8Y2lyY2xlIGN4PSIxNTAiIGN5PSIyNjIiIHI9IjE3IiBmaWxsPSIjYzI0YTJlIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjY0IiByPSIxNSIgZmlsbD0iI2MyNGEyZSIvPjxwYXRoIGQ9Ik0xNDQgMjQ4IGw2IDYgbDYgLTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVkNmI0OCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGVsbGlwc2UgY3g9IjE3NiIgY3k9IjI1MCIgcng9IjEzIiByeT0iMTciIGZpbGw9IiNmZmZkZjkiIHN0cm9rZT0iI2M5OTczZiIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjIwMiIgY3k9IjI1MiIgcng9IjEzIiByeT0iMTciIGZpbGw9IiNmZmZkZjkiIHN0cm9rZT0iI2M5OTczZiIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjIyOCIgY3k9IjI1MCIgcng9IjEzIiByeT0iMTciIGZpbGw9IiNmNmU3YzgiIHN0cm9rZT0iI2M5OTczZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxwYXRoIGQ9Ik0xMTIgMjYyIEwyODggMjYyIEwyNjQgMzMyIFEyMDAgMzQ2IDEzNiAzMzIgWiIgZmlsbD0iI2M5OTczZiIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiM4YTVhMjIiIHN0cm9rZS13aWR0aD0iMi41IiBvcGFjaXR5PSIuNyI+PHBhdGggZD0iTTExOCAyODAgUTIwMCAyOTAgMjgyIDI4MCIvPjxwYXRoIGQ9Ik0xMjQgMjk4IFEyMDAgMzA4IDI3NiAyOTgiLz48cGF0aCBkPSJNMTMwIDMxNiBRMjAwIDMyNiAyNzAgMzE2Ii8+PHBhdGggZD0iTTE0NiAyNjQgTDE1MiAzMzQiLz48cGF0aCBkPSJNMTc4IDI2NCBMMTgwIDM0MCIvPjxwYXRoIGQ9Ik0yMTAgMjY0IEwyMTAgMzQyIi8+PHBhdGggZD0iTTI0MiAyNjQgTDI0MCAzNDAiLz48cGF0aCBkPSJNMjcyIDI2NCBMMjU2IDMzNCIvPjwvZz4KPHJlY3QgeD0iMTAyIiB5PSIyNDYiIHdpZHRoPSIxOTYiIGhlaWdodD0iMjAiIHJ4PSIxMCIgZmlsbD0iI2E4NzAyZiIvPgo8cG9seWdvbiBwb2ludHM9IjMwLDMzNiA1NiwzMzYgNTYsMzcyIDMwLDM3MiA0MiwzNTQiIGZpbGw9IiM0YTU2MzgiLz48cG9seWdvbiBwb2ludHM9IjM3MCwzMzYgMzQ0LDMzNiAzNDQsMzcyIDM3MCwzNzIgMzU4LDM1NCIgZmlsbD0iIzRhNTYzOCIvPgo8cmVjdCB4PSI1MiIgeT0iMzI2IiB3aWR0aD0iMjk2IiBoZWlnaHQ9IjQ2IiBmaWxsPSIjNWQ2YjQ4Ii8+Cjx0ZXh0IHg9IjIwMCIgeT0iMzYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iRnJhdW5jZXMsIEdlb3JnaWEsIHNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjMwIiBsZXR0ZXItc3BhY2luZz0iNSIgZmlsbD0iI2ZmZmRmOSI+QU5BR0FUQTwvdGV4dD4KPC9zdmc+" alt="Logo Anagata" class="logo-img">
+            <span class="logo-text"><span class="name">Anagata</span><span class="tag">Sembako Pilihan</span></span>
+          </a>
+          <p>Toko sembako online terpercaya sejak 2019. Menghadirkan beras, tepung, minyak, gula, dan bumbu dapur pilihan — langsung dari sumbernya, untuk keluarga Indonesia.</p>
         </div>
         <div class="footer-col">
           <h5>Navigasi</h5>
@@ -272,12 +850,13 @@
         </div>
         <div class="footer-col">
           <h5>Kontak</h5>
-          <a href="kontak.html">Halaman Kontak</a>
           <a href="https://wa.me/6289665768200" target="_blank" rel="noopener">WhatsApp: 089665768200</a>
+          <a href="tel:089665768200">Telepon langsung</a>
+          <p style="margin-top:8px;font-size:.78rem;">Buka setiap hari<br>07.00 – 20.00 WIB</p>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2024–2026 Anagata</span>
+        <span>&copy; 2024–2026 Anagata &mdash; Layanan Pelanggan &amp; Komplain Resmi</span>
         <span>Halaman: kontak.html</span>
       </div>
     </div>
@@ -291,15 +870,22 @@
   const fmt = n => "Rp" + n.toLocaleString("id-ID");
   const saveCart = () => localStorage.setItem(CART_KEY, JSON.stringify(cart));
 
+  function showToast(msg){
+    const t = document.getElementById("toast");
+    document.getElementById("toastMsg").textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
   function sendContactWA(e){
     e.preventDefault();
     const nama = document.getElementById("nama").value.trim();
     const pesan = document.getElementById("pesan").value.trim();
-    const text = `*Pesan Kontak — Anagata*
-Nama: ${nama}
-
-${pesan}`;
-    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
+    const text = `*Pesan Kontak — Anagata*\nNama: ${nama}\n\n${pesan}`;
+    const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+    const win = window.open(url, "_blank");
+    if (!win) window.location.href = url;
   }
 
   function updateCartUI(){
@@ -339,15 +925,336 @@ ${pesan}`;
     if (!cart.length) return;
     let total = 0;
     const lines = cart.map(item => { const sub = item.price * item.qty; total += sub; return `• ${item.name} (${item.unit}) — ${item.qty} x ${fmt(item.price)} = ${fmt(sub)}`; });
-    const msg = `*PESANAN BARU — Anagata*
-
-${lines.join("
-")}
-
-*TOTAL: ${fmt(total)}*`;
+    const msg = `*PESANAN BARU — Anagata*\n\n${lines.join("\n")}\n\n*TOTAL: ${fmt(total)}*`;
     window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
   }
+
+  const header = document.getElementById("siteHeader");
+  window.addEventListener("scroll", () => {
+    header.classList.toggle("scrolled", window.scrollY > 20);
+  }, { passive: true });
+
+  /* ============ MODAL KOMPLAIN / SERVIS ============ */
+  const CF_CATEGORIES = [
+    { id: "all", label: "Semua Produk", icon: "🛒" },
+    { id: "beras", label: "Beras", icon: "🍚" },
+    { id: "tepung", label: "Tepung", icon: "🌾" },
+    { id: "minyak", label: "Minyak", icon: "🫗" },
+    { id: "gula", label: "Gula", icon: "🧂" },
+    { id: "garam", label: "Garam & Santan", icon: "🥥" },
+    { id: "mie", label: "Mie Instan", icon: "🍜" },
+    { id: "susu", label: "Susu", icon: "🥛" },
+    { id: "snack", label: "Snack", icon: "🍫" },
+    { id: "bumbu", label: "Bumbu", icon: "🧂" },
+    { id: "rumah", label: "Kebutuhan Rumah", icon: "🧴" }
+  ];
+
+  const CF_SUBCATEGORIES = {
+    produk: [
+      { id: "Kualitas & Kemasan", desc: "Kemasan bocor/sobek, barang rusak, beras berkutu/bau, atau produk tidak layak konsumsi." },
+      { id: "Salah / Kurang Item", desc: "Jumlah barang kurang, varian tidak sesuai, atau tertukar saat pengemasan." },
+      { id: "Takaran & Kedaluwarsa", desc: "Berat/isi tidak sesuai takaran (kg/liter) atau produk mendekati/lewat tanggal kedaluwarsa." },
+      { id: "Retur / Tukar Barang", desc: "Permintaan tukar barang baru atau pengembalian dana untuk produk bermasalah." }
+    ],
+    servis: [
+      { id: "Admin & Pelayanan", desc: "Respon chat lambat, informasi stok/harga kurang jelas, atau kendala komunikasi dengan staf." },
+      { id: "Pengiriman & Kurir", desc: "Pengantaran terlambat, kurir kurang ramah, salah alamat, atau kendala saat serah terima." },
+      { id: "Proses & Antrean", desc: "Pesanan lama diproses, konfirmasi order tertunda, atau jadwal kirim tidak sesuai." },
+      { id: "Pembayaran & Nota", desc: "Kendala transfer/QRIS, selisih nominal total belanja, atau bukti pembayaran/nota." }
+    ]
+  };
+
+  let cfMode = "produk";
+  let cfActiveCat = "all";
+  let cfActiveSubcat = CF_SUBCATEGORIES.produk[0].id;
+  let cfShowOptionalPicker = false;
+  const cfSelectedProducts = new Map();
+
+  const CF_PRODUCTS_RAW = [
+    ["Beras Premium", 16000, "1 kg", "beras", "🍚", "beras premium .JPG"],
+    ["Beras Medium", 14000, "1 kg", "beras", "🍚", "beras medium.jpg"],
+    ["Beras Ramos", 15000, "1 kg", "beras", "🍚", "beras ramos.JPG"],
+    ["Beras Pandan Wangi", 18000, "1 kg", "beras", "🍚", "beras pandan wangi .JPG"],
+    ["Beras Merah", 22000, "1 kg", "beras", "🍚", "beras merah.JPG"],
+    ["Beras Ketan Putih", 18000, "1 kg", "beras", "🍚", "beras ketan putih .JPG"],
+    ["Beras Ketan Hitam", 25000, "1 kg", "beras", "🍚", "beras ketan hitam .JPG"],
+    ["Tepung Terigu", 12000, "1 kg", "tepung", "🌾", "tepung terigu .JPG"],
+    ["Tepung Tapioka", 7000, "500 gr", "tepung", "🌾", "tepung tapioka.JPG"],
+    ["Tepung Beras", 8000, "500 gr", "tepung", "🌾", "tepung beras .JPG"],
+    ["Tepung Maizena", 6000, "200 gr", "tepung", "🌾", "tepung maizena .JPG"],
+    ["Tepung Panir", 9000, "250 gr", "tepung", "🌾", "tepung panir .JPG"],
+    ["Minyak Goreng Curah", 18000, "1 liter", "minyak", "🫗", "minyak curah .JPG"],
+    ["Minyak Goreng Kemasan 1L", 20000, "1 liter", "minyak", "🫗", "minyak satu liter.JPG"],
+    ["Minyak Goreng Kemasan 2L", 39000, "2 liter", "minyak", "🫗", "minyak 2 liter.JPG"],
+    ["Gula Pasir", 18000, "1 kg", "gula", "🧂", "gula pasir .JPG"],
+    ["Gula Merah", 12000, "500 gr", "gula", "🧂", "gula merah .JPG"],
+    ["Gula Aren", 15000, "500 gr", "gula", "🧂", "gula aren.JPG"],
+    ["Garam Halus", 3000, "250 gr", "garam", "🥥", "garam halus.JPG"],
+    ["Garam Kasar", 4000, "500 gr", "garam", "🥥", "garam kasar .JPG"],
+    ["Santan Instan", 4000, "65 ml", "garam", "🥥", "santan .JPG"],
+    ["Indomie Goreng", 3500, "1 bungkus", "mie", "🍜", "indomie goreng .JPG"],
+    ["Indomie Aceh", 3500, "1 bungkus", "mie", "🍜", "indomie aceh.JPG"],
+    ["Indomie Soto", 3500, "1 bungkus", "mie", "🍜", "indomie soto.JPG"],
+    ["Indomie Ayam Bawang", 3500, "1 bungkus", "mie", "🍜", "indomie ayam bawang.JPG"],
+    ["Indomie Nyemek Jogja", 3600, "1 bungkus", "mie", "🍜", "indomie nyemek jogja .JPG"],
+    ["Indomie Seblak", 3500, "1 bungkus", "mie", "🍜", "indomie seblak .JPG"],
+    ["Mie KSC", 3000, "1 bungkus", "mie", "🍜", "mie ksc .JPG"],
+    ["Susu Cokelat", 6400, "1 kotak 250 ml", "susu", "🥛", "susu cokelat.JPG"],
+    ["Susu Putih", 6500, "1 kotak 250 ml", "susu", "🥛", "susu putih.JPG"],
+    ["Snack Happy Tos", 9900, "1 bungkus", "snack", "🍫", "snack happy tos.JPG"],
+    ["Snack Beng Beng", 1500, "1 bungkus", "snack", "🍫", "snack beng beng .JPG"],
+    ["Snack Chocolatos", 1750, "1 bungkus", "snack", "🍫", "snack chocolatos .JPG"],
+    ["Snack Goodtime", 2250, "1 bungkus", "snack", "🍫", "snack goodtime .JPG"],
+    ["Snack Kalpa", 1750, "1 bungkus", "snack", "🍫", "snack kalpa.JPG"],
+    ["Snack Kit Kat", 2750, "1 bungkus", "snack", "🍫", "snack kit kat.JPG"],
+    ["Snack Oreo", 8200, "1 bungkus 133 gr", "snack", "🍫", "snack oreo .JPG"],
+    ["Snack Sarigandum", 2250, "1 bungkus", "snack", "🍫", "snack sarigandum .JPG"],
+    ["Snack Superstar", 2250, "1 bungkus", "snack", "🍫", "snack superstar.JPG"],
+    ["Masako Penyedap", 750, "1 sachet", "bumbu", "🧂", "masako penyedap.JPG"],
+    ["Royco Penyedap", 750, "1 sachet", "bumbu", "🧂", "royco penyedap .JPG"],
+    ["Saus Tiram", 3000, "1 sachet", "bumbu", "🧂", "saus tiram .JPG"],
+    ["Molto Pewangi", 9900, "1 pouch 765 ml", "rumah", "🧴", "molto pewangi .JPG"],
+    ["Pasta Gigi", 13400, "1 tube 190 gr", "rumah", "🧴", "pasta gigi .JPG"],
+    ["Pembalut", 9500, "1 pack", "rumah", "🧴", "pembalut .JPG"],
+    ["Sabun Rinso", 20900, "1 pouch 770 gr", "rumah", "🧴", "sabun rinso .JPG"],
+    ["Shampoo", 45000, "1 botol 300 ml", "rumah", "🧴", "shampoo .JPG"],
+    ["Wipol Lantai", 16300, "1 pouch 800 ml", "rumah", "🧴", "wipol lantai .JPG"]
+  ];
+
+  const CF_PRODUCTS = CF_PRODUCTS_RAW.map(([name, price, unit, cat, icon, file]) => ({
+    id: name,
+    name,
+    price,
+    unit,
+    cat,
+    icon,
+    img: file ? encodeURI("foto dan vidio/foto produk/" + file) : ""
+  }));
+
+  function renderComplaintCategories(){
+    const wrap = document.getElementById("cfCatPills");
+    if (!wrap) return;
+    wrap.innerHTML = CF_CATEGORIES.map(c =>
+      `<button type="button" class="cf-cat-pill${cfActiveCat === c.id ? " active" : ""}" onclick="setComplaintCat('${c.id}')">${c.id === "all" ? c.label : c.icon + " " + c.label}</button>`
+    ).join("");
+  }
+
+  function handlePickerImgError(imgEl, icon){
+    imgEl.style.display = "none";
+    imgEl.parentElement.textContent = icon;
+  }
+
+  function renderComplaintProducts(){
+    const grid = document.getElementById("cfProdGrid");
+    if (!grid) return;
+    const filtered = cfActiveCat === "all" ? CF_PRODUCTS : CF_PRODUCTS.filter(p => p.cat === cfActiveCat);
+    grid.innerHTML = filtered.map(p => {
+      const isSel = cfSelectedProducts.has(p.id);
+      const safeId = p.id.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      const thumb = p.img
+        ? `<img src="${p.img}" alt="${p.name}" loading="lazy" onerror="handlePickerImgError(this,'${p.icon}')">`
+        : p.icon;
+      return `<button type="button" class="cf-prod-card${isSel ? " selected" : ""}" onclick="toggleComplaintProduct('${safeId}')">
+        <div class="cf-prod-thumb">${thumb}</div>
+        <div class="cf-prod-meta">
+          <div class="cf-prod-name">${p.name}</div>
+          <div class="cf-prod-price">${fmt(p.price)}${p.unit ? " · " + p.unit : ""}</div>
+        </div>
+        <span class="cf-prod-check">${isSel ? "✓" : ""}</span>
+      </button>`;
+    }).join("");
+  }
+
+  function renderSelectedProductsBar(){
+    const bar = document.getElementById("cfSelectedBar");
+    const clearBtn = document.getElementById("cfClearProducts");
+    const count = cfSelectedProducts.size;
+    if (clearBtn){
+      clearBtn.textContent = `Hapus Pilihan (${count})`;
+      clearBtn.disabled = count === 0;
+    }
+    if (!bar) return;
+    if (count === 0){
+      bar.innerHTML = `<span class="cf-selected-label">Produk dipilih (0):</span><span class="cf-selected-empty">Belum ada produk dipilih</span>`;
+      return;
+    }
+    const chips = Array.from(cfSelectedProducts.values()).map(p => {
+      const safeId = p.id.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      return `<button type="button" class="cf-sel-chip" onclick="toggleComplaintProduct('${safeId}')">${p.name} <span>&times;</span></button>`;
+    }).join("");
+    bar.innerHTML = `<span class="cf-selected-label">Produk dipilih (${count}):</span>${chips}`;
+  }
+
+  function setComplaintCat(cat){
+    cfActiveCat = cat;
+    renderComplaintCategories();
+    renderComplaintProducts();
+  }
+
+  function toggleComplaintProduct(id){
+    const item = CF_PRODUCTS.find(p => p.id === id);
+    if (!item) return;
+    if (cfSelectedProducts.has(id)) cfSelectedProducts.delete(id);
+    else cfSelectedProducts.set(id, item);
+    renderComplaintProducts();
+    renderSelectedProductsBar();
+  }
+
+  function clearSelectedProducts(){
+    cfSelectedProducts.clear();
+    renderComplaintProducts();
+    renderSelectedProductsBar();
+  }
+
+  function renderComplaintSubcats(){
+    const list = CF_SUBCATEGORIES[cfMode] || CF_SUBCATEGORIES.produk;
+    if (!list.some(s => s.id === cfActiveSubcat)) cfActiveSubcat = list[0].id;
+    const pillsWrap = document.getElementById("cfSubcatPills");
+    const hintEl = document.getElementById("cfSubcatHint");
+    const labelEl = document.getElementById("cfSubcatLabel");
+    if (labelEl){
+      labelEl.innerHTML = (cfMode === "produk"
+        ? "2. Pilih Bagian Keluhan Produk "
+        : "1. Pilih Bagian Layanan yang Dikeluhkan ") + '<span class="req" style="color:var(--terracotta);">*</span>';
+    }
+    if (pillsWrap){
+      pillsWrap.innerHTML = list.map(s =>
+        `<button type="button" class="cf-subcat-pill${cfActiveSubcat === s.id ? " active" : ""}" onclick="setComplaintSubcat('${s.id.replace(/'/g, "\\'")}')">${s.id}</button>`
+      ).join("");
+    }
+    const activeObj = list.find(s => s.id === cfActiveSubcat) || list[0];
+    if (hintEl && activeObj){
+      hintEl.innerHTML = `<strong>${activeObj.id}:</strong> ${activeObj.desc}`;
+    }
+  }
+
+  function setComplaintSubcat(subId){
+    cfActiveSubcat = subId;
+    renderComplaintSubcats();
+  }
+
+  function updatePickerVisibility(){
+    const pickerBox = document.getElementById("cfPickerBox");
+    const optToggle = document.getElementById("cfOptionalToggle");
+    const pickerTitle = document.getElementById("cfPickerTitle");
+    const optArrow = document.getElementById("cfOptionalArrow");
+    if (!pickerBox || !optToggle) return;
+    if (cfMode === "produk"){
+      optToggle.style.display = "none";
+      pickerBox.style.display = "block";
+      if (pickerTitle) pickerTitle.textContent = "📦 1. Klik Produk yang Ingin Dikomplain (Bisa Pilih Lebih dari Satu)";
+    } else {
+      optToggle.style.display = "flex";
+      pickerBox.style.display = cfShowOptionalPicker ? "block" : "none";
+      if (pickerTitle) pickerTitle.textContent = "📦 Produk Terkait Pesanan (Opsional — Bisa Pilih Lebih dari Satu)";
+      if (optArrow) optArrow.textContent = cfShowOptionalPicker ? "Sembunyikan ▴" : "Tampilkan ▾";
+    }
+  }
+
+  function toggleOptionalPicker(){
+    cfShowOptionalPicker = !cfShowOptionalPicker;
+    updatePickerVisibility();
+  }
+
+  function setComplaintMode(mode){
+    cfMode = mode === "servis" ? "servis" : "produk";
+    document.querySelectorAll("[data-cf-mode]").forEach(el => {
+      el.classList.toggle("active", el.dataset.cfMode === cfMode);
+    });
+    updatePickerVisibility();
+    renderComplaintSubcats();
+  }
+
+  function openComplaint(mode){
+    if (mode === "produk" || mode === "servis") setComplaintMode(mode);
+    else setComplaintMode("produk");
+    renderComplaintCategories();
+    renderComplaintProducts();
+    renderSelectedProductsBar();
+    document.getElementById("complaintOverlay").classList.add("active");
+    document.body.style.overflow = "hidden";
+    setTimeout(()=>document.getElementById("cfName").focus(), 100);
+  }
+  function closeComplaint(){
+    document.getElementById("complaintOverlay").classList.remove("active");
+    document.body.style.overflow = "";
+  }
+  document.getElementById("complaintOverlay").addEventListener("click", e => {
+    if (e.target.id === "complaintOverlay") closeComplaint();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeComplaint();
+  });
+
+  const cfMessage = document.getElementById("cfMessage");
+  if (cfMessage){
+    cfMessage.addEventListener("input", () => {
+      document.getElementById("cfCharCount").textContent = cfMessage.value.length;
+    });
+  }
+
+  function submitComplaint(e){
+    e.preventDefault();
+    const name    = document.getElementById("cfName").value.trim();
+    const phone   = document.getElementById("cfPhone").value.trim();
+    const orderId = document.getElementById("cfOrderId").value.trim();
+    const message = document.getElementById("cfMessage").value.trim();
+    const jenisLabel = cfMode === "produk" ? "📦 Komplain Produk" : "🛠️ Komplain Servis";
+
+    if (!name || !phone || !message){
+      alert("Mohon lengkapi semua kolom bertanda *");
+      return;
+    }
+
+    const produkList = Array.from(cfSelectedProducts.values())
+      .map(p => `• ${p.name} (${p.unit || "-"} · ${fmt(p.price)})`)
+      .join("\n");
+
+    const pesan =
+`*FORMULIR KOMPLAIN & SERVIS — Anagata*
+━━━━━━━━━━━━━━━━━━
+
+🏷️ *Jenis Komplain:* ${jenisLabel}
+📌 *Bagian Keluhan:* ${cfActiveSubcat}
+👤 *Nama:* ${name}
+📱 *WhatsApp:* ${phone}
+🆔 *Kode Pesanan:* ${orderId || "-"}
+${produkList ? `\n🛒 *Produk Terkait (${cfSelectedProducts.size}):*\n${produkList}\n` : ""}
+📝 *Detail Keluhan:*
+${message}
+
+━━━━━━━━━━━━━━━━━━
+Mohon segera ditindaklanjuti. Terima kasih 🙏`;
+
+    const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(pesan)}`;
+    const win = window.open(url, "_blank");
+    if (!win) window.location.href = url;
+    closeComplaint();
+    e.target.reset();
+    clearSelectedProducts();
+    cfShowOptionalPicker = false;
+    setComplaintMode("produk");
+    document.getElementById("cfCharCount").textContent = "0";
+    showToast("Laporan komplain siap dikirim via WhatsApp");
+  }
+
+  renderComplaintCategories();
+  renderComplaintProducts();
+  renderSelectedProductsBar();
+  renderComplaintSubcats();
   updateCartUI();
+
+  (function(){
+    const vids = document.querySelectorAll(".bg-video");
+    if (!("IntersectionObserver" in window)){ vids.forEach(v => { v.autoplay = true; v.play().catch(()=>{}); }); return; }
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.play().catch(()=>{});
+        else e.target.pause();
+      });
+    }, { threshold: 0.05 });
+    vids.forEach(v => io.observe(v));
+  })();
 </script>
 </body>
 </html>
